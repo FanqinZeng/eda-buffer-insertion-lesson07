@@ -1,0 +1,179 @@
+{
+  "status": "passed",
+  "base": "https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/",
+  "checked_at_utc": "2026-12-08T06:38:17.341109+00:00",
+  "checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 14733,
+      "sha256": "00a568a801c76b3f8d6a2dadc40106783f39e8bd0494c731d205354ebc7c2993",
+      "matches_source": true
+    },
+    {
+      "path": "reading/index.html",
+      "status": 200,
+      "bytes": 27479,
+      "sha256": "051a47da9b005e8be89cd86b4ad6f417550bb756ea88cd2211c4cbb2d649f08f",
+      "matches_source": true
+    },
+    {
+      "path": "python/index.html",
+      "status": 200,
+      "bytes": 3047,
+      "sha256": "166038d2a5962392807b4636c1f00a43ce1424cd94fbed33ae1499ac6ce1ddfb",
+      "matches_source": true
+    },
+    {
+      "path": "assets/app.mjs",
+      "status": 200,
+      "bytes": 10914,
+      "sha256": "a6b8fd4e440ebb95b7d757218813e0ade487aa0aaaf3a2ab186194ce7420a1f2",
+      "matches_source": true
+    },
+    {
+      "path": "assets/engine.mjs",
+      "status": 200,
+      "bytes": 1341,
+      "sha256": "c67e7ebf88b675aff3b2df6567e7cfd87445518f27b8a3e1c4856983300ba391",
+      "matches_source": true
+    },
+    {
+      "path": "assets/style.css",
+      "status": 200,
+      "bytes": 10112,
+      "sha256": "d824d24acf4777816faafafc06cd260e0ff49bccf55922771d694b7755e21376",
+      "matches_source": true
+    },
+    {
+      "path": "assets/player.mjs",
+      "status": 200,
+      "bytes": 5474,
+      "sha256": "d5c9fe51ad37010fc7b3bbd5226ab84981c99eb56b0bda46ae44f9581fdf695f",
+      "matches_source": true
+    },
+    {
+      "path": "python/workspace.mjs",
+      "status": 200,
+      "bytes": 7966,
+      "sha256": "14a1d6fa952f3791885f56b3ceedebb3eaad1a3f2829a0561922ca645e813dc2",
+      "matches_source": true
+    },
+    {
+      "path": "python/examples.mjs",
+      "status": 200,
+      "bytes": 5010,
+      "sha256": "793c5a2cecfa23e03180defdd0c7d127ff42fec40d93f10283ae96e3143577ed",
+      "matches_source": true
+    },
+    {
+      "path": "python/worker.mjs",
+      "status": 200,
+      "bytes": 1869,
+      "sha256": "8f31b12c771eada1ea883112b8d59e015f9c857459c067706147306b45ec85f4",
+      "matches_source": true
+    },
+    {
+      "path": "downloads/reference.py",
+      "status": 200,
+      "bytes": 1861,
+      "sha256": "67833137ac81ebd72e6c8986bafb936cd59cf8dc84ca5e5f273923ec642da710",
+      "matches_source": true
+    },
+    {
+      "path": "downloads/exercise.py",
+      "status": 200,
+      "bytes": 687,
+      "sha256": "6a679039f5f0b2528eb0b9b019bb10bae3b15babcde3f86d958c266b8bf379c3",
+      "matches_source": true
+    },
+    {
+      "path": "downloads/examples.json",
+      "status": 200,
+      "bytes": 2693,
+      "sha256": "27abde50c0012bd470352cb51194b2420a16c808d1492e9ac85d8d0d2af1ff26",
+      "matches_source": true
+    },
+    {
+      "path": "media/versions.json",
+      "status": 200,
+      "bytes": 4538,
+      "sha256": "301d285261400cb0819c80883996ed8b1d8c57d2338079a340d83d483237a0de",
+      "matches_source": true
+    },
+    {
+      "path": "media/poster.jpg",
+      "status": 200,
+      "bytes": 104050,
+      "sha256": "5eb79d936eff76813576db938c0faec6ef92102558ddf8a089e1de36fb46bf7a",
+      "matches_source": true
+    },
+    {
+      "path": "media/poster.en.jpg",
+      "status": 200,
+      "bytes": 113014,
+      "sha256": "6e76acecc97a7a72aa1a9cb7bf2ecca3833f5cbfb90519439fdeff10f05dfedb",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.zh.bilingual.vtt",
+      "status": 200,
+      "bytes": 4367,
+      "sha256": "74569b4d5ecd6960d82d2c739529b6ec92e3bd5720a4fa4d46a32bd9d1cb9915",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.zh.zh.vtt",
+      "status": 200,
+      "bytes": 2552,
+      "sha256": "b48e31909d5d4fe15f40bd582489def28d515d71d49333db4a7e84f887cef813",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.zh.en.vtt",
+      "status": 200,
+      "bytes": 2740,
+      "sha256": "ae6038c70864910c21cbf60ec26b7dc6353886b32d3258dbbcaef7d25491d96c",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.en.bilingual.vtt",
+      "status": 200,
+      "bytes": 4367,
+      "sha256": "74569b4d5ecd6960d82d2c739529b6ec92e3bd5720a4fa4d46a32bd9d1cb9915",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.en.zh.vtt",
+      "status": 200,
+      "bytes": 2552,
+      "sha256": "b48e31909d5d4fe15f40bd582489def28d515d71d49333db4a7e84f887cef813",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.en.en.vtt",
+      "status": 200,
+      "bytes": 2740,
+      "sha256": "ae6038c70864910c21cbf60ec26b7dc6353886b32d3258dbbcaef7d25491d96c",
+      "matches_source": true
+    },
+    {
+      "path": "media/lesson.zh.mp4",
+      "status": 206,
+      "range": "bytes 0-4095/3058405",
+      "prefix_matches_source": true
+    },
+    {
+      "path": "media/lesson.en.mp4",
+      "status": 206,
+      "range": "bytes 0-4095/2951953",
+      "prefix_matches_source": true
+    },
+    {
+      "path": "vendor/pyodide/pyodide.asm.wasm",
+      "status": 206,
+      "range": "bytes 0-4095/8645967",
+      "prefix_matches_source": true
+    }
+  ]
+}

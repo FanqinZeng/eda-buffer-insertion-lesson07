@@ -1,5 +1,7 @@
 # Buffer Insertion 07 · 哪条边需要缓冲器？
 
+公开课程：[中文](https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/) · [English](https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/?lang=en) · [发布验收](docs/qa/deployment.json)
+
 A bilingual interactive lesson on slew-driven buffer insertion, adapted from [the pinned teacher module](https://github.com/yongfu-li/eda-learning/tree/003bcd49e3794e6cfd2680181cdbd347d673ad07/courses/learn_buffering/module02-07-slew-driven) for [issue 59](https://github.com/yongfu-li/eda-learning/issues/59). The project serves static files from site/. Start locally with Python 3 and open the URL printed by the server. Use ?lang=en for English.
 
 ```sh
