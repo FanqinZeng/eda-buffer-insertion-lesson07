@@ -1,0 +1,196 @@
+{
+  "zh": {
+    "label": "中文",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "video": "media/lesson.zh.mp4",
+    "poster": "media/poster.jpg",
+    "transcript": "reading/#transcript-zh",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.zh.bilingual.vtt",
+      "zh": "media/lesson.zh.zh.vtt",
+      "en": "media/lesson.zh.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "scan",
+        "start": 0,
+        "title": "逐边检查哪根线需要缓冲"
+      },
+      {
+        "id": "length",
+        "start": 18.033333333333335,
+        "title": "沿折线量长度"
+      },
+      {
+        "id": "rc",
+        "start": 33.03333333333333,
+        "title": "从长度算到转换时间"
+      },
+      {
+        "id": "compare",
+        "start": 50.86666666666666,
+        "title": "同一阈值检查三条边"
+      },
+      {
+        "id": "site",
+        "start": 69.03333333333333,
+        "title": "把缓冲器放在线上"
+      },
+      {
+        "id": "boundary",
+        "start": 86.73333333333333,
+        "title": "移动阈值观察判定"
+      },
+      {
+        "id": "branch",
+        "start": 105.26666666666667,
+        "title": "分支负载的反例"
+      },
+      {
+        "id": "finish",
+        "start": 124.66666666666667,
+        "title": "一次扫描在哪里停止"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scan",
+        "start": 0,
+        "end": 18.033333333333335
+      },
+      {
+        "id": "length",
+        "start": 18.033333333333335,
+        "end": 33.03333333333333
+      },
+      {
+        "id": "rc",
+        "start": 33.03333333333333,
+        "end": 50.86666666666666
+      },
+      {
+        "id": "compare",
+        "start": 50.86666666666666,
+        "end": 69.03333333333333
+      },
+      {
+        "id": "site",
+        "start": 69.03333333333333,
+        "end": 86.73333333333333
+      },
+      {
+        "id": "boundary",
+        "start": 86.73333333333333,
+        "end": 105.26666666666667
+      },
+      {
+        "id": "branch",
+        "start": 105.26666666666667,
+        "end": 124.66666666666667
+      },
+      {
+        "id": "finish",
+        "start": 124.66666666666667,
+        "end": 145.29999999999998
+      }
+    ]
+  },
+  "en": {
+    "label": "English",
+    "voice": "en-US-JennyNeural",
+    "video": "media/lesson.en.mp4",
+    "poster": "media/poster.en.jpg",
+    "transcript": "reading/#transcript-en",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.en.bilingual.vtt",
+      "zh": "media/lesson.en.zh.vtt",
+      "en": "media/lesson.en.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "scan",
+        "start": 0,
+        "title": "Which wire needs a buffer?"
+      },
+      {
+        "id": "length",
+        "start": 18.033333333333335,
+        "title": "Measure along the bend"
+      },
+      {
+        "id": "rc",
+        "start": 33.03333333333333,
+        "title": "Turn length into transition time"
+      },
+      {
+        "id": "compare",
+        "start": 50.86666666666666,
+        "title": "Compare three edges with one limit"
+      },
+      {
+        "id": "site",
+        "start": 69.03333333333333,
+        "title": "Place the buffer on the wire"
+      },
+      {
+        "id": "boundary",
+        "start": 86.73333333333333,
+        "title": "Move the limit through a decision"
+      },
+      {
+        "id": "branch",
+        "start": 105.26666666666667,
+        "title": "Test what the branch can see"
+      },
+      {
+        "id": "finish",
+        "start": 124.66666666666667,
+        "title": "Know when the scan stops"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scan",
+        "start": 0,
+        "end": 18.033333333333335
+      },
+      {
+        "id": "length",
+        "start": 18.033333333333335,
+        "end": 33.03333333333333
+      },
+      {
+        "id": "rc",
+        "start": 33.03333333333333,
+        "end": 50.86666666666666
+      },
+      {
+        "id": "compare",
+        "start": 50.86666666666666,
+        "end": 69.03333333333333
+      },
+      {
+        "id": "site",
+        "start": 69.03333333333333,
+        "end": 86.73333333333333
+      },
+      {
+        "id": "boundary",
+        "start": 86.73333333333333,
+        "end": 105.26666666666667
+      },
+      {
+        "id": "branch",
+        "start": 105.26666666666667,
+        "end": 124.66666666666667
+      },
+      {
+        "id": "finish",
+        "start": 124.66666666666667,
+        "end": 145.29999999999998
+      }
+    ]
+  }
+}

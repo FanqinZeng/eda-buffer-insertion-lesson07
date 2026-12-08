@@ -1,0 +1,6 @@
+{
+  "digest": "9f0612993ec1e38231a5bf664f842d07f19107b0ac4ead6c41cdcc47c0dce200",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。",
+  "semantic_id": "length-0"
+}

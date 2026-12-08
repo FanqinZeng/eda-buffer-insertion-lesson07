@@ -1,0 +1,6 @@
+{
+  "digest": "a482f4544d2a92dd0d8cedb31c73977a324877d8b8c48d537be53b89399a618e",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。",
+  "semantic_id": "scan-0"
+}

@@ -1,0 +1,6 @@
+{
+  "digest": "829307e962bcb7dbf2a2201e1ce4ca0f67b92930a7239c822231ff3d191f19f3",
+  "voice": "en-US-JennyNeural",
+  "text": "Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges.",
+  "semantic_id": "scan-0"
+}

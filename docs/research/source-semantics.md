@@ -1,0 +1,5 @@
+# Model audit
+
+Pinned input and solver are under docs/research/upstream/courses/learn_buffering. tiny_buf.json supplies three original edges, per-length RC and endpoint loads. bufutil.py uses Manhattan length. solvers.py estimate_slew multiplies 2.2 × R × Ctotal. slew_ok accepts s <= limit + 1e-9. slew_driven_insert reads the immediate endpoint load despite an inline comment suggesting aggregation. It compares each original edge once and records BUF_X1 on violations. This lesson uses the explicit receiver loads from the teacher fixture and fixes the cell type to BUF_X1.
+
+The teacher averages both endpoint coordinates. On e1, (7,3) misses the fixed horizontal-then-vertical route. The lesson instead walks half the arc length and reaches (8,4). The two outgoing edges share that site in this diagram. Insertions are separate per-edge recommendations. The scan does not calculate a new circuit or post-insertion slew. Values use normalized teaching units. The module transcript, examples, checklist and quiz provided the local-scan scope; equality and load behavior follow the executable solver.

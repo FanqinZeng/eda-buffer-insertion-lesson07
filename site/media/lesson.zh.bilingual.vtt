@@ -1,0 +1,87 @@
+WEBVTT
+
+scan-0
+00:00:00.000 --> 00:00:09.217 line:78% size:92%
+从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。
+Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges.
+
+scan-1
+00:00:09.267 --> 00:00:17.983 line:78% size:92%
+每次只看高亮的边。估计插入前的转换时间，再决定是否放一个缓冲器。
+Follow the highlighted edge. Estimate its transition time before insertion, then decide whether to place one buffer.
+
+length-0
+00:00:18.033 --> 00:00:26.183 line:78% size:92%
+从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。
+From S zero to S one, go four units right and two down. The Manhattan length is six.
+
+length-1
+00:00:26.233 --> 00:00:32.983 line:78% size:92%
+相同端点之间，直线距离会低估这里采用的布线长度。
+A straight line between the endpoints would underestimate the routed length in this model.
+
+rc-0
+00:00:33.033 --> 00:00:41.383 line:78% size:92%
+每单位电阻和电容都设为一。长度为六，这段线的电阻和线电容就都是六。
+With unit resistance and capacitance per length, a length of six gives six units of each.
+
+rc-1
+00:00:41.433 --> 00:00:50.817 line:78% size:92%
+再加终点负载一点五。二点二乘六，再乘七点五，得到九十九个归一化时间单位。
+Add the endpoint load of one point five. Two point two times six times seven point five gives ninety-nine normalized
+time units.
+
+compare-0
+00:00:50.867 --> 00:01:01.317 line:78% size:92%
+三条线的估计值分别是四十四、九十九和九十五点零四。虚线是八，每条边都需要插入。
+The estimates are forty-four, ninety-nine and ninety-five point zero four. The dashed limit is eight. Each edge gets a
+buffer.
+
+compare-1
+00:01:01.367 --> 00:01:08.983 line:78% size:92%
+最后两条边一样长。两根柱子的差来自接收端的负载。
+The final two wires have equal lengths. Their bars differ because their receivers have different loads.
+
+site-0
+00:01:09.033 --> 00:01:17.350 line:78% size:92%
+从 S0 沿原路线走总长的一半，也就是三格。将缓冲器放在坐标八、四。
+Walk three units from S zero, halfway along the route. Place the buffer at eight, four.
+
+site-1
+00:01:17.400 --> 00:01:26.683 line:78% size:92%
+两个坐标分别取平均会得到七、三。叉号落在折线外，所以本站用沿线长度中点。
+Averaging the endpoint coordinates gives seven, three. The cross falls off the wire, so this lesson uses half the routed
+length.
+
+boundary-0
+00:01:26.733 --> 00:01:36.750 line:78% size:92%
+逐渐提高阈值，短边先通过，然后是负载较轻的长边。阈值到九十九时，插入数为零。
+Raise the limit. The short edge passes first, then the lighter long edge. At ninety-nine, the insertion count is zero.
+
+boundary-1
+00:01:36.800 --> 00:01:45.217 line:78% size:92%
+刚好相等也通过。教师实现在阈值上加十的负九次方，用于浮点比较。
+Equality passes. The teacher implementation adds one billionth to the limit for the floating-point comparison.
+
+branch-0
+00:01:45.267 --> 00:01:55.350 line:78% size:92%
+把 S1 的负载从一点五提高到三。指向它的边估计值升高，另一条分支保持原值。
+Raise the load at S one from one point five to three. Its incoming edge estimate rises. The sibling branch keeps its
+value.
+
+branch-1
+00:01:55.400 --> 00:02:04.617 line:78% size:92%
+根边还是四十四。这个局部模型只读终点负载，忽略分支后面的总负载。
+The root edge still reads forty-four. This local model uses the immediate endpoint load and omits the combined
+downstream load.
+
+finish-0
+00:02:04.667 --> 00:02:13.550 line:78% size:92%
+扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。
+Stop after the last original edge. An edge gets at most one insertion, and new segments do not reenter the queue.
+
+finish-1
+00:02:13.600 --> 00:02:25.250 line:78% size:92%
+现在把实验阈值设为九十六。先预测哪条边会留下一个缓冲器，再逐步检查。插入后的时序还需另行分析。
+Try a limit of ninety-six. Predict the single edge that gets a buffer, then step through the scan. Timing after insertion
+needs a separate analysis.

@@ -1,0 +1,6 @@
+{
+  "digest": "bc5f43eb4facef72cc28054f5c3a74b0e0f9f84e1e5d62ce2d9a36d80d8b98ad",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "现在把实验阈值设为九十六。先预测哪条边会留下一个缓冲器，再逐步检查。插入后的时序还需另行分析。",
+  "semantic_id": "finish-1"
+}

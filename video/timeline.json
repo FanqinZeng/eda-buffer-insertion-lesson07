@@ -1,0 +1,337 @@
+{
+  "digest": "12d49a5900d05c948a06c26a859c21d16dd609d4e25941d6ddac9c0ba4dea16b",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 145.29999999999998,
+  "scenes": [
+    {
+      "id": "scan",
+      "kind": "scan",
+      "title": {
+        "zh": "逐边检查哪根线需要缓冲",
+        "en": "Which wire needs a buffer?"
+      },
+      "start": 0,
+      "units": [
+        {
+          "id": "scan-0",
+          "start": 0,
+          "end": 9.266666666666667,
+          "duration": 9.266666666666667,
+          "audioDuration": {
+            "zh": 8.28,
+            "en": 8.424
+          },
+          "text": {
+            "zh": "从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。",
+            "en": "Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges."
+          }
+        },
+        {
+          "id": "scan-1",
+          "start": 9.266666666666667,
+          "end": 18.033333333333335,
+          "duration": 8.766666666666667,
+          "audioDuration": {
+            "zh": 7.248,
+            "en": 8.136
+          },
+          "text": {
+            "zh": "每次只看高亮的边。估计插入前的转换时间，再决定是否放一个缓冲器。",
+            "en": "Follow the highlighted edge. Estimate its transition time before insertion, then decide whether to place one buffer."
+          }
+        }
+      ],
+      "end": 18.033333333333335,
+      "duration": 18.033333333333335
+    },
+    {
+      "id": "length",
+      "kind": "length",
+      "title": {
+        "zh": "沿折线量长度",
+        "en": "Measure along the bend"
+      },
+      "start": 18.033333333333335,
+      "units": [
+        {
+          "id": "length-0",
+          "start": 18.033333333333335,
+          "end": 26.233333333333334,
+          "duration": 8.2,
+          "audioDuration": {
+            "zh": 7.584,
+            "en": 6.864
+          },
+          "text": {
+            "zh": "从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。",
+            "en": "From S zero to S one, go four units right and two down. The Manhattan length is six."
+          }
+        },
+        {
+          "id": "length-1",
+          "start": 26.233333333333334,
+          "end": 33.03333333333333,
+          "duration": 6.8,
+          "audioDuration": {
+            "zh": 5.4,
+            "en": 5.088
+          },
+          "text": {
+            "zh": "相同端点之间，直线距离会低估这里采用的布线长度。",
+            "en": "A straight line between the endpoints would underestimate the routed length in this model."
+          }
+        }
+      ],
+      "end": 33.03333333333333,
+      "duration": 14.999999999999996
+    },
+    {
+      "id": "rc",
+      "kind": "rc",
+      "title": {
+        "zh": "从长度算到转换时间",
+        "en": "Turn length into transition time"
+      },
+      "start": 33.03333333333333,
+      "units": [
+        {
+          "id": "rc-0",
+          "start": 33.03333333333333,
+          "end": 41.43333333333333,
+          "duration": 8.4,
+          "audioDuration": {
+            "zh": 7.8,
+            "en": 6.0
+          },
+          "text": {
+            "zh": "每单位电阻和电容都设为一。长度为六，这段线的电阻和线电容就都是六。",
+            "en": "With unit resistance and capacitance per length, a length of six gives six units of each."
+          }
+        },
+        {
+          "id": "rc-1",
+          "start": 41.43333333333333,
+          "end": 50.86666666666666,
+          "duration": 9.433333333333334,
+          "audioDuration": {
+            "zh": 7.992,
+            "en": 8.808
+          },
+          "text": {
+            "zh": "再加终点负载一点五。二点二乘六，再乘七点五，得到九十九个归一化时间单位。",
+            "en": "Add the endpoint load of one point five. Two point two times six times seven point five gives ninety-nine normalized time units."
+          }
+        }
+      ],
+      "end": 50.86666666666666,
+      "duration": 17.83333333333333
+    },
+    {
+      "id": "compare",
+      "kind": "compare",
+      "title": {
+        "zh": "同一阈值检查三条边",
+        "en": "Compare three edges with one limit"
+      },
+      "start": 50.86666666666666,
+      "units": [
+        {
+          "id": "compare-0",
+          "start": 50.86666666666666,
+          "end": 61.36666666666666,
+          "duration": 10.5,
+          "audioDuration": {
+            "zh": 9.024,
+            "en": 9.888
+          },
+          "text": {
+            "zh": "三条线的估计值分别是四十四、九十九和九十五点零四。虚线是八，每条边都需要插入。",
+            "en": "The estimates are forty-four, ninety-nine and ninety-five point zero four. The dashed limit is eight. Each edge gets a buffer."
+          }
+        },
+        {
+          "id": "compare-1",
+          "start": 61.36666666666666,
+          "end": 69.03333333333333,
+          "duration": 7.666666666666667,
+          "audioDuration": {
+            "zh": 5.664,
+            "en": 6.984
+          },
+          "text": {
+            "zh": "最后两条边一样长。两根柱子的差来自接收端的负载。",
+            "en": "The final two wires have equal lengths. Their bars differ because their receivers have different loads."
+          }
+        }
+      ],
+      "end": 69.03333333333333,
+      "duration": 18.16666666666667
+    },
+    {
+      "id": "site",
+      "kind": "site",
+      "title": {
+        "zh": "把缓冲器放在线上",
+        "en": "Place the buffer on the wire"
+      },
+      "start": 69.03333333333333,
+      "units": [
+        {
+          "id": "site-0",
+          "start": 69.03333333333333,
+          "end": 77.4,
+          "duration": 8.366666666666667,
+          "audioDuration": {
+            "zh": 7.728,
+            "en": 6.888
+          },
+          "text": {
+            "zh": "从 S0 沿原路线走总长的一半，也就是三格。将缓冲器放在坐标八、四。",
+            "en": "Walk three units from S zero, halfway along the route. Place the buffer at eight, four."
+          }
+        },
+        {
+          "id": "site-1",
+          "start": 77.4,
+          "end": 86.73333333333333,
+          "duration": 9.333333333333334,
+          "audioDuration": {
+            "zh": 8.664,
+            "en": 8.496
+          },
+          "text": {
+            "zh": "两个坐标分别取平均会得到七、三。叉号落在折线外，所以本站用沿线长度中点。",
+            "en": "Averaging the endpoint coordinates gives seven, three. The cross falls off the wire, so this lesson uses half the routed length."
+          }
+        }
+      ],
+      "end": 86.73333333333333,
+      "duration": 17.700000000000003
+    },
+    {
+      "id": "boundary",
+      "kind": "boundary",
+      "title": {
+        "zh": "移动阈值观察判定",
+        "en": "Move the limit through a decision"
+      },
+      "start": 86.73333333333333,
+      "units": [
+        {
+          "id": "boundary-0",
+          "start": 86.73333333333333,
+          "end": 96.8,
+          "duration": 10.066666666666666,
+          "audioDuration": {
+            "zh": 8.64,
+            "en": 9.456
+          },
+          "text": {
+            "zh": "逐渐提高阈值，短边先通过，然后是负载较轻的长边。阈值到九十九时，插入数为零。",
+            "en": "Raise the limit. The short edge passes first, then the lighter long edge. At ninety-nine, the insertion count is zero."
+          }
+        },
+        {
+          "id": "boundary-1",
+          "start": 96.8,
+          "end": 105.26666666666667,
+          "duration": 8.466666666666667,
+          "audioDuration": {
+            "zh": 7.32,
+            "en": 7.848
+          },
+          "text": {
+            "zh": "刚好相等也通过。教师实现在阈值上加十的负九次方，用于浮点比较。",
+            "en": "Equality passes. The teacher implementation adds one billionth to the limit for the floating-point comparison."
+          }
+        }
+      ],
+      "end": 105.26666666666667,
+      "duration": 18.53333333333333
+    },
+    {
+      "id": "branch",
+      "kind": "branch",
+      "title": {
+        "zh": "分支负载的反例",
+        "en": "Test what the branch can see"
+      },
+      "start": 105.26666666666667,
+      "units": [
+        {
+          "id": "branch-0",
+          "start": 105.26666666666667,
+          "end": 115.4,
+          "duration": 10.133333333333333,
+          "audioDuration": {
+            "zh": 8.088,
+            "en": 9.528
+          },
+          "text": {
+            "zh": "把 S1 的负载从一点五提高到三。指向它的边估计值升高，另一条分支保持原值。",
+            "en": "Raise the load at S one from one point five to three. Its incoming edge estimate rises. The sibling branch keeps its value."
+          }
+        },
+        {
+          "id": "branch-1",
+          "start": 115.4,
+          "end": 124.66666666666667,
+          "duration": 9.266666666666667,
+          "audioDuration": {
+            "zh": 7.392,
+            "en": 8.4
+          },
+          "text": {
+            "zh": "根边还是四十四。这个局部模型只读终点负载，忽略分支后面的总负载。",
+            "en": "The root edge still reads forty-four. This local model uses the immediate endpoint load and omits the combined downstream load."
+          }
+        }
+      ],
+      "end": 124.66666666666667,
+      "duration": 19.400000000000006
+    },
+    {
+      "id": "finish",
+      "kind": "finish",
+      "title": {
+        "zh": "一次扫描在哪里停止",
+        "en": "Know when the scan stops"
+      },
+      "start": 124.66666666666667,
+      "units": [
+        {
+          "id": "finish-0",
+          "start": 124.66666666666667,
+          "end": 133.6,
+          "duration": 8.933333333333334,
+          "audioDuration": {
+            "zh": 8.304,
+            "en": 8.184
+          },
+          "text": {
+            "zh": "扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。",
+            "en": "Stop after the last original edge. An edge gets at most one insertion, and new segments do not reenter the queue."
+          }
+        },
+        {
+          "id": "finish-1",
+          "start": 133.6,
+          "end": 145.29999999999998,
+          "duration": 11.7,
+          "audioDuration": {
+            "zh": 11.088,
+            "en": 10.704
+          },
+          "text": {
+            "zh": "现在把实验阈值设为九十六。先预测哪条边会留下一个缓冲器，再逐步检查。插入后的时序还需另行分析。",
+            "en": "Try a limit of ninety-six. Predict the single edge that gets a buffer, then step through the scan. Timing after insertion needs a separate analysis."
+          }
+        }
+      ],
+      "end": 145.29999999999998,
+      "duration": 20.63333333333331
+    }
+  ]
+}

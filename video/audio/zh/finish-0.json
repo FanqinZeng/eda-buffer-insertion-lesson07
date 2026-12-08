@@ -1,0 +1,6 @@
+{
+  "digest": "0b479ac54a0db0f9f26d5e59bfc998eb49f87e147390d9cd5900c2041a856942",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。",
+  "semantic_id": "finish-0"
+}

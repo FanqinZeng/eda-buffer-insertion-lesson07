@@ -1,0 +1,146 @@
+[
+  {
+    "id": "scan",
+    "kind": "scan",
+    "title": {
+      "zh": "逐边检查哪根线需要缓冲",
+      "en": "Which wire needs a buffer?"
+    },
+    "units": [
+      {
+        "zh": "从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。",
+        "en": "Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges."
+      },
+      {
+        "zh": "每次只看高亮的边。估计插入前的转换时间，再决定是否放一个缓冲器。",
+        "en": "Follow the highlighted edge. Estimate its transition time before insertion, then decide whether to place one buffer."
+      }
+    ]
+  },
+  {
+    "id": "length",
+    "kind": "length",
+    "title": {
+      "zh": "沿折线量长度",
+      "en": "Measure along the bend"
+    },
+    "units": [
+      {
+        "zh": "从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。",
+        "en": "From S zero to S one, go four units right and two down. The Manhattan length is six."
+      },
+      {
+        "zh": "相同端点之间，直线距离会低估这里采用的布线长度。",
+        "en": "A straight line between the endpoints would underestimate the routed length in this model."
+      }
+    ]
+  },
+  {
+    "id": "rc",
+    "kind": "rc",
+    "title": {
+      "zh": "从长度算到转换时间",
+      "en": "Turn length into transition time"
+    },
+    "units": [
+      {
+        "zh": "每单位电阻和电容都设为一。长度为六，这段线的电阻和线电容就都是六。",
+        "en": "With unit resistance and capacitance per length, a length of six gives six units of each."
+      },
+      {
+        "zh": "再加终点负载一点五。二点二乘六，再乘七点五，得到九十九个归一化时间单位。",
+        "en": "Add the endpoint load of one point five. Two point two times six times seven point five gives ninety-nine normalized time units."
+      }
+    ]
+  },
+  {
+    "id": "compare",
+    "kind": "compare",
+    "title": {
+      "zh": "同一阈值检查三条边",
+      "en": "Compare three edges with one limit"
+    },
+    "units": [
+      {
+        "zh": "三条线的估计值分别是四十四、九十九和九十五点零四。虚线是八，每条边都需要插入。",
+        "en": "The estimates are forty-four, ninety-nine and ninety-five point zero four. The dashed limit is eight. Each edge gets a buffer."
+      },
+      {
+        "zh": "最后两条边一样长。两根柱子的差来自接收端的负载。",
+        "en": "The final two wires have equal lengths. Their bars differ because their receivers have different loads."
+      }
+    ]
+  },
+  {
+    "id": "site",
+    "kind": "site",
+    "title": {
+      "zh": "把缓冲器放在线上",
+      "en": "Place the buffer on the wire"
+    },
+    "units": [
+      {
+        "zh": "从 S0 沿原路线走总长的一半，也就是三格。将缓冲器放在坐标八、四。",
+        "en": "Walk three units from S zero, halfway along the route. Place the buffer at eight, four."
+      },
+      {
+        "zh": "两个坐标分别取平均会得到七、三。叉号落在折线外，所以本站用沿线长度中点。",
+        "en": "Averaging the endpoint coordinates gives seven, three. The cross falls off the wire, so this lesson uses half the routed length."
+      }
+    ]
+  },
+  {
+    "id": "boundary",
+    "kind": "boundary",
+    "title": {
+      "zh": "移动阈值观察判定",
+      "en": "Move the limit through a decision"
+    },
+    "units": [
+      {
+        "zh": "逐渐提高阈值，短边先通过，然后是负载较轻的长边。阈值到九十九时，插入数为零。",
+        "en": "Raise the limit. The short edge passes first, then the lighter long edge. At ninety-nine, the insertion count is zero."
+      },
+      {
+        "zh": "刚好相等也通过。教师实现在阈值上加十的负九次方，用于浮点比较。",
+        "en": "Equality passes. The teacher implementation adds one billionth to the limit for the floating-point comparison."
+      }
+    ]
+  },
+  {
+    "id": "branch",
+    "kind": "branch",
+    "title": {
+      "zh": "分支负载的反例",
+      "en": "Test what the branch can see"
+    },
+    "units": [
+      {
+        "zh": "把 S1 的负载从一点五提高到三。指向它的边估计值升高，另一条分支保持原值。",
+        "en": "Raise the load at S one from one point five to three. Its incoming edge estimate rises. The sibling branch keeps its value."
+      },
+      {
+        "zh": "根边还是四十四。这个局部模型只读终点负载，忽略分支后面的总负载。",
+        "en": "The root edge still reads forty-four. This local model uses the immediate endpoint load and omits the combined downstream load."
+      }
+    ]
+  },
+  {
+    "id": "finish",
+    "kind": "finish",
+    "title": {
+      "zh": "一次扫描在哪里停止",
+      "en": "Know when the scan stops"
+    },
+    "units": [
+      {
+        "zh": "扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。",
+        "en": "Stop after the last original edge. An edge gets at most one insertion, and new segments do not reenter the queue."
+      },
+      {
+        "zh": "现在把实验阈值设为九十六。先预测哪条边会留下一个缓冲器，再逐步检查。插入后的时序还需另行分析。",
+        "en": "Try a limit of ninety-six. Predict the single edge that gets a buffer, then step through the scan. Timing after insertion needs a separate analysis."
+      }
+    ]
+  }
+]

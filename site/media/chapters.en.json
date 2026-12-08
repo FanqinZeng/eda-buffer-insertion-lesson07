@@ -1,0 +1,42 @@
+[
+  {
+    "id": "scan",
+    "start": 0,
+    "title": "Which wire needs a buffer?"
+  },
+  {
+    "id": "length",
+    "start": 18.033333333333335,
+    "title": "Measure along the bend"
+  },
+  {
+    "id": "rc",
+    "start": 33.03333333333333,
+    "title": "Turn length into transition time"
+  },
+  {
+    "id": "compare",
+    "start": 50.86666666666666,
+    "title": "Compare three edges with one limit"
+  },
+  {
+    "id": "site",
+    "start": 69.03333333333333,
+    "title": "Place the buffer on the wire"
+  },
+  {
+    "id": "boundary",
+    "start": 86.73333333333333,
+    "title": "Move the limit through a decision"
+  },
+  {
+    "id": "branch",
+    "start": 105.26666666666667,
+    "title": "Test what the branch can see"
+  },
+  {
+    "id": "finish",
+    "start": 124.66666666666667,
+    "title": "Know when the scan stops"
+  }
+]
