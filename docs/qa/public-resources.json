@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "base": "https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/",
-  "checked_at_utc": "2026-12-08T07:13:29.023383+00:00",
+  "checked_at_utc": "2026-12-08T11:02:39.760077+00:00",
   "checks": [
     {
       "path": "index.html",
@@ -13,8 +13,8 @@
     {
       "path": "reading/index.html",
       "status": 200,
-      "bytes": 62724,
-      "sha256": "170cf6753b2f69ad60c762658b39f0d7f3963988bc70d38d22719a937d5683f6",
+      "bytes": 62011,
+      "sha256": "62f80ad108a4bd853b30f12e45e917bd83a903c48b09ce051f023f58de4420b6",
       "matches_source": true
     },
     {
@@ -97,76 +97,76 @@
     {
       "path": "media/versions.json",
       "status": 200,
-      "bytes": 9296,
-      "sha256": "434e22a7166b177d27f4fe7fd4e8c40a0b7f43c6e76d31bce2378280adb9b693",
+      "bytes": 8687,
+      "sha256": "7358f30e0784a03857181c7af59bd33fd30ed311c9bc40b90017cafee2000c6b",
       "matches_source": true
     },
     {
       "path": "media/poster.jpg",
       "status": 200,
-      "bytes": 119098,
-      "sha256": "60dde107c44c05c2ef902923a0da0c9d1494c1d72e521594e0af0ad7fb2a9605",
+      "bytes": 119050,
+      "sha256": "28e89fea86ac09cccfe9ab7bae3ce6838b7aec4bf915aa75197224f65efae367",
       "matches_source": true
     },
     {
       "path": "media/poster.en.jpg",
       "status": 200,
-      "bytes": 125768,
-      "sha256": "8f005a02c80035de28127d14947c6571da12500660503818e5e2c6c370702131",
+      "bytes": 125658,
+      "sha256": "87ebc32111839250ba539c9fcf9a17d4c6ebfdacb2a42dd5a00067eff7119a4f",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.bilingual.vtt",
       "status": 200,
-      "bytes": 13791,
-      "sha256": "7e40a1a895102fd5d11b527ffe84a5ba805f557e33c80894ea6accba064086ff",
+      "bytes": 13063,
+      "sha256": "a74b81962e44fd029db21fd3527664f82b4f665d507097bfc588d2a4486100b8",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.zh.vtt",
       "status": 200,
-      "bytes": 7807,
-      "sha256": "925696e44c5d59310fda5409523677ce8279fcd9ea7c47d87cf1b8491fe1a41a",
+      "bytes": 7365,
+      "sha256": "d3a38d92aab7ce99aef497a0d478c872561c3ba790547212e00e99d8981cb6be",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.en.vtt",
       "status": 200,
-      "bytes": 8301,
-      "sha256": "dd7e756696d95b45717aa1e0f33df798712acf3757da19b284ba7477ee222748",
+      "bytes": 7913,
+      "sha256": "500ef95cb784ab4e3d3665176b960a3bee72adc806e21c0693b1698b251684c8",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.bilingual.vtt",
       "status": 200,
-      "bytes": 13791,
-      "sha256": "7e40a1a895102fd5d11b527ffe84a5ba805f557e33c80894ea6accba064086ff",
+      "bytes": 13063,
+      "sha256": "a74b81962e44fd029db21fd3527664f82b4f665d507097bfc588d2a4486100b8",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.zh.vtt",
       "status": 200,
-      "bytes": 7807,
-      "sha256": "925696e44c5d59310fda5409523677ce8279fcd9ea7c47d87cf1b8491fe1a41a",
+      "bytes": 7365,
+      "sha256": "d3a38d92aab7ce99aef497a0d478c872561c3ba790547212e00e99d8981cb6be",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.en.vtt",
       "status": 200,
-      "bytes": 8301,
-      "sha256": "dd7e756696d95b45717aa1e0f33df798712acf3757da19b284ba7477ee222748",
+      "bytes": 7913,
+      "sha256": "500ef95cb784ab4e3d3665176b960a3bee72adc806e21c0693b1698b251684c8",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.mp4",
       "status": 206,
-      "range": "bytes 0-4095/9863944",
+      "range": "bytes 0-4095/9439527",
       "prefix_matches_source": true
     },
     {
       "path": "media/lesson.en.mp4",
       "status": 206,
-      "range": "bytes 0-4095/9454600",
+      "range": "bytes 0-4095/9142153",
       "prefix_matches_source": true
     },
     {

@@ -1,6 +1,10 @@
-# 正在轻量优化视频节奏
+# 视频轻量优化版已发布并验收
 
-按用户要求保留完整推演与多角度案例，仅精简开场/结尾并将电阻、电容改为并排对照。原公开版仍可用，本轮尚未发布；原深讲版验收在docs/qa/releases/depth-20261208。设计见docs/video-pacing-tune.md。
+2026-12-08 / Asia/Shanghai。[打开课程](https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/?lang=zh#film)。中英两种配音各449.90秒，约7分30秒；较原版减少22.63秒（4.8%）。17章、45个配对讲解单元。13章详细推演、计算停顿和反例的讲稿及每单元时长保持不变；开头/结尾更简洁，电阻和电容改为共享基线的并排对照。未加快语速或字幕阅读节奏。
+
+生产提交`1834695d0e8004fb685cf9ef3d4a7b91b070b5e9`，[Actions 48045483179](https://github.com/FanqinZeng/eda-buffer-insertion-lesson07/actions/runs/48045483179) completed/success。25项公开资源、完整线上Edge学习流程、实际449.90秒的双语影片、章节/语种/字幕/手机及全屏切换均通过。数值对照与独立画面审阅通过。未进行逐秒人工听审和真机触屏测试。
+
+本轮证据：docs/qa/pacing.json、deployment.json、media.json、browser-online.json、player-online.json、mobile-captions-online.json和public-resources.json。前版7分53秒的验收在docs/qa/releases/depth-20261208；初版验收仍保留。此后仅文档提交不改变已部署site内容。
 
 ## 前序发布记录
 
