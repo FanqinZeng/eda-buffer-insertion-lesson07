@@ -1,6 +1,6 @@
 {
-  "digest": "bc51409551b7aa6780118092e5a06109e84c173233bac5ca50d86ba41fe15436",
+  "digest": "d90982a2a7363cdddac953736a4e4b3d8159c654ec7e0dab4f49e4105f425f23",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。",
+  "text": "按编号建好节点索引，再从 e0 开始，按顺序取边。",
   "semantic_id": "queue-0"
 }

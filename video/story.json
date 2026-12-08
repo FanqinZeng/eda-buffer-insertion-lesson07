@@ -14,10 +14,6 @@
       {
         "zh": "从驱动端到分支点，再到两个接收端。输入保留每条原始边的身份，输出记录缓冲器候选。",
         "en": "Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates."
-      },
-      {
-        "zh": "先预测，再计算。我们会同时保留测量值、判断依据和候选位置，供后续设计检查。",
-        "en": "Make a prediction before calculating. Keep each measurement, decision and candidate location for the next design check."
       }
     ]
   },
@@ -30,12 +26,12 @@
     },
     "units": [
       {
-        "zh": "先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。",
-        "en": "Index the nodes by name. Take one edge in input order. The cursor starts on the first original edge."
+        "zh": "按编号建好节点索引，再从 e0 开始，按顺序取边。",
+        "en": "Index the nodes by name, then start at e zero and take edges in input order."
       },
       {
-        "zh": "沿线量长度，查单位电阻和电容，从终点读入负载。这三个数据来源各有分工。",
-        "en": "Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint."
+        "zh": "每条边依次读取沿线长度、单位电阻电容和终点负载。",
+        "en": "Read its routed length, resistance and capacitance per unit length, and endpoint load."
       },
       {
         "zh": "算出转换时间后再比较。只有超限才添加记录，无论是否添加，都移到下一条原始边。",
@@ -186,38 +182,24 @@
     ]
   },
   {
-    "id": "resistance",
-    "kind": "resistance",
+    "id": "parameters",
+    "kind": "parameters",
     "title": {
-      "zh": "只改变单位电阻",
-      "en": "Vary resistance alone"
+      "zh": "并排比较电阻和电容的影响",
+      "en": "Compare resistance and capacitance side by side"
     },
     "units": [
       {
-        "zh": "固定长度四、单位电容一和负载一。只将单位电阻依次设为零点五、一和二。",
-        "en": "Hold length at four, unit capacitance at one and load at one. Set unit resistance to one half, one, then two."
+        "zh": "两边共用基线：长度四，单位电阻、电容和终点负载均为一，估计值四十四。每次只改一个参数。",
+        "en": "Both panels share a baseline: length four, with unit resistance, unit capacitance and receiver load all one. The estimate is forty-four. Change one parameter at a time."
       },
       {
-        "zh": "估计值依次为二十二、四十四、八十八。电阻乘在括号外，所以两种电容贡献一起按比例变化。",
-        "en": "The estimates are twenty-two, forty-four and eighty-eight. Resistance multiplies the entire expression, scaling both contributions together."
-      }
-    ]
-  },
-  {
-    "id": "capacitance",
-    "kind": "capacitance",
-    "title": {
-      "zh": "只改变单位电容",
-      "en": "Vary wire capacitance alone"
-    },
-    "units": [
-      {
-        "zh": "这次让单位电阻固定为一，只将单位电容从零点五调到一，再调到二。长度和接收器保持原样。",
-        "en": "This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged."
+        "zh": "左边只改单位电阻，零点五、一、二对应二十二、四十四、八十八。线项和负载项一起缩放。",
+        "en": "On the left, resistance one half, one and two gives twenty-two, forty-four and eighty-eight. The wire and receiver terms scale together."
       },
       {
-        "zh": "三次估计为二十六点四、四十四、七十九点二。金色的负载项始终是八点八，只有线项发生变化。",
-        "en": "The estimates are twenty-six point four, forty-four and seventy-nine point two. The gold load term stays at eight point eight while the wire term changes."
+        "zh": "右边只改单位电容，得到二十六点四、四十四、七十九点二。负载项始终是八点八，只有线项改变。",
+        "en": "On the right, varying wire capacitance gives twenty-six point four, forty-four and seventy-nine point two. The receiver term stays at eight point eight. Only the wire term changes."
       }
     ]
   },
@@ -358,12 +340,12 @@
     },
     "units": [
       {
-        "zh": "在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。",
-        "en": "Choose the limit of ninety-six in the lab. Change only the S two load from one point two to one point five. Predict the additional record."
+        "zh": "在阈值九十六的情境，只把 S2 负载从一点二改为一点五。先预测新增的记录。",
+        "en": "At a limit of ninety-six, change only the S two load from one point two to one point five. Predict the new record."
       },
       {
-        "zh": "两条长边此时同长同负载，都产生候选。用边编号、估计值和位置解释你的预测，再用独立 Python 核对。",
-        "en": "The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python."
+        "zh": "两条长边现在同长同负载，都产生候选。用 Python 核对边编号、估计值和位置。",
+        "en": "Both long edges now have equal lengths and loads, so both yield candidates. Check their edge IDs, estimates and sites in Python."
       }
     ]
   }

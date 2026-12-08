@@ -1,6 +1,6 @@
 # Buffer Insertion 07 · Expanded walkthrough
 
-The 18-scene film first runs the original-edge algorithm on the teacher net at a limit of 96, then varies a single electrical or geometric input at a time. Its 47 aligned narration units control diagram and pseudocode state through the measured cue boundaries. Both language renders use the same JS-exported fixture traces. Numeric summaries use normalized units and rounded labels; tolerance comparisons print the two actual floating-point operands. Unit tests use an independent Python calculation.
+The 17-scene film first runs the original-edge algorithm on the teacher net at a limit of 96, then varies a single electrical or geometric input at a time. Its 45 aligned narration units control diagram and pseudocode state through the measured cue boundaries. Both language renders use the same JS-exported fixture traces. Numeric summaries use normalized units and rounded labels; tolerance comparisons print the two actual floating-point operands. Unit tests use an independent Python calculation.
 
 | Question | Evidence in the film | What the example supports |
 | --- | --- | --- |

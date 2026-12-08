@@ -1,0 +1,18 @@
+{
+  "status": "published_and_verified",
+  "revision": "algorithm-depth-20261208",
+  "url": "https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/",
+  "production_commit": "6c5d52696a828a2074fe879df8c88104cd420073",
+  "actions_run": 48008392226,
+  "actions_status": "completed/success",
+  "actions_url": "https://github.com/FanqinZeng/eda-buffer-insertion-lesson07/actions/runs/48008392226",
+  "film_duration_each_seconds": 472.5333333333334,
+  "scene_count": 18,
+  "paired_semantic_units": 47,
+  "public_asset_checks": 25,
+  "online_browser_checks": 11,
+  "online_player_checks": 4,
+  "mobile_caption_checks": 4,
+  "full_human_listening": "not performed",
+  "physical_touchscreen": "not tested"
+}

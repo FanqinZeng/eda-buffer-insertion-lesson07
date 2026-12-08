@@ -1,6 +1,6 @@
 {
-  "digest": "dcc0ea6be773ad5b8cb002d440866086f23bd3784043b304e7d9dfa6a39adbe4",
+  "digest": "b44fb39960e6393dc404810af5f4af0c5cde52a3f6b6b3b073b0529c9aa4196a",
   "voice": "en-US-JennyNeural",
-  "text": "Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint.",
+  "text": "Read its routed length, resistance and capacitance per unit length, and endpoint load.",
   "semantic_id": "queue-1"
 }

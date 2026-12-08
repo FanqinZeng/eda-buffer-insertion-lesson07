@@ -1,9 +1,9 @@
 {
-  "digest": "9a615683f161cbe0f5336356560ff45bf9c1ec3dddae3226ed540c50dc3d8059",
+  "digest": "25ba80896160a8fc838b47ea43d00eab11f445c57362872ca03689a793ac5ea7",
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "duration": 472.5333333333334,
+  "duration": 449.9000000000001,
   "scenes": [
     {
       "id": "scan",
@@ -41,24 +41,10 @@
             "zh": "从驱动端到分支点，再到两个接收端。输入保留每条原始边的身份，输出记录缓冲器候选。",
             "en": "Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates."
           }
-        },
-        {
-          "id": "scan-2",
-          "start": 18.333333333333332,
-          "end": 27.733333333333334,
-          "duration": 9.4,
-          "audioDuration": {
-            "zh": 8.784,
-            "en": 8.376
-          },
-          "text": {
-            "zh": "先预测，再计算。我们会同时保留测量值、判断依据和候选位置，供后续设计检查。",
-            "en": "Make a prediction before calculating. Keep each measurement, decision and candidate location for the next design check."
-          }
         }
       ],
-      "end": 27.733333333333334,
-      "duration": 27.733333333333334
+      "end": 18.333333333333332,
+      "duration": 18.333333333333332
     },
     {
       "id": "queue",
@@ -67,40 +53,40 @@
         "zh": "把流程写成六行伪代码",
         "en": "Turn the decision into six lines"
       },
-      "start": 27.733333333333334,
+      "start": 18.333333333333332,
       "units": [
         {
           "id": "queue-0",
-          "start": 27.733333333333334,
-          "end": 36.46666666666667,
-          "duration": 8.733333333333333,
+          "start": 18.333333333333332,
+          "end": 24.7,
+          "duration": 6.366666666666666,
           "audioDuration": {
-            "zh": 7.92,
-            "en": 8.112
+            "zh": 5.304,
+            "en": 5.328
           },
           "text": {
-            "zh": "先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。",
-            "en": "Index the nodes by name. Take one edge in input order. The cursor starts on the first original edge."
+            "zh": "按编号建好节点索引，再从 e0 开始，按顺序取边。",
+            "en": "Index the nodes by name, then start at e zero and take edges in input order."
           }
         },
         {
           "id": "queue-1",
-          "start": 36.46666666666667,
-          "end": 45.2,
-          "duration": 8.733333333333333,
+          "start": 24.7,
+          "end": 31.466666666666665,
+          "duration": 6.766666666666667,
           "audioDuration": {
-            "zh": 8.04,
-            "en": 7.656
+            "zh": 5.664,
+            "en": 6.144
           },
           "text": {
-            "zh": "沿线量长度，查单位电阻和电容，从终点读入负载。这三个数据来源各有分工。",
-            "en": "Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint."
+            "zh": "每条边依次读取沿线长度、单位电阻电容和终点负载。",
+            "en": "Read its routed length, resistance and capacitance per unit length, and endpoint load."
           }
         },
         {
           "id": "queue-2",
-          "start": 45.2,
-          "end": 55.733333333333334,
+          "start": 31.466666666666665,
+          "end": 42.0,
           "duration": 10.533333333333333,
           "audioDuration": {
             "zh": 8.4,
@@ -112,8 +98,8 @@
           }
         }
       ],
-      "end": 55.733333333333334,
-      "duration": 28.0
+      "end": 42.0,
+      "duration": 23.666666666666668
     },
     {
       "id": "first",
@@ -122,12 +108,12 @@
         "zh": "第一条边为何通过？",
         "en": "Why does the first edge pass?"
       },
-      "start": 55.733333333333334,
+      "start": 42.0,
       "units": [
         {
           "id": "first-0",
-          "start": 55.733333333333334,
-          "end": 65.66666666666667,
+          "start": 42.0,
+          "end": 51.93333333333334,
           "duration": 9.933333333333334,
           "audioDuration": {
             "zh": 8.88,
@@ -140,8 +126,8 @@
         },
         {
           "id": "first-1",
-          "start": 65.66666666666667,
-          "end": 77.06666666666668,
+          "start": 51.93333333333334,
+          "end": 63.333333333333336,
           "duration": 11.4,
           "audioDuration": {
             "zh": 8.952,
@@ -153,8 +139,8 @@
           }
         }
       ],
-      "end": 77.06666666666668,
-      "duration": 21.333333333333343
+      "end": 63.333333333333336,
+      "duration": 21.333333333333336
     },
     {
       "id": "length",
@@ -163,12 +149,12 @@
         "zh": "第二条边怎样量长？",
         "en": "Measure the second edge"
       },
-      "start": 77.06666666666668,
+      "start": 63.333333333333336,
       "units": [
         {
           "id": "length-0",
-          "start": 77.06666666666668,
-          "end": 86.60000000000001,
+          "start": 63.333333333333336,
+          "end": 72.86666666666667,
           "duration": 9.533333333333333,
           "audioDuration": {
             "zh": 6.384,
@@ -181,8 +167,8 @@
         },
         {
           "id": "length-1",
-          "start": 86.60000000000001,
-          "end": 95.63333333333334,
+          "start": 72.86666666666667,
+          "end": 81.9,
           "duration": 9.033333333333333,
           "audioDuration": {
             "zh": 8.256,
@@ -194,8 +180,8 @@
           }
         }
       ],
-      "end": 95.63333333333334,
-      "duration": 18.566666666666663
+      "end": 81.9,
+      "duration": 18.56666666666667
     },
     {
       "id": "rc",
@@ -204,12 +190,12 @@
         "zh": "线长如何变成转换时间？",
         "en": "Build the transition estimate"
       },
-      "start": 95.63333333333334,
+      "start": 81.9,
       "units": [
         {
           "id": "rc-0",
-          "start": 95.63333333333334,
-          "end": 104.63333333333334,
+          "start": 81.9,
+          "end": 90.9,
           "duration": 9.0,
           "audioDuration": {
             "zh": 8.232,
@@ -222,8 +208,8 @@
         },
         {
           "id": "rc-1",
-          "start": 104.63333333333334,
-          "end": 113.73333333333333,
+          "start": 90.9,
+          "end": 100.0,
           "duration": 9.1,
           "audioDuration": {
             "zh": 8.496,
@@ -236,8 +222,8 @@
         },
         {
           "id": "rc-2",
-          "start": 113.73333333333333,
-          "end": 124.43333333333334,
+          "start": 100.0,
+          "end": 110.7,
           "duration": 10.7,
           "audioDuration": {
             "zh": 8.808,
@@ -249,7 +235,7 @@
           }
         }
       ],
-      "end": 124.43333333333334,
+      "end": 110.7,
       "duration": 28.799999999999997
     },
     {
@@ -259,12 +245,12 @@
         "zh": "超限以后在哪里放候选？",
         "en": "Locate the violating edge’s candidate"
       },
-      "start": 124.43333333333334,
+      "start": 110.7,
       "units": [
         {
           "id": "site-0",
-          "start": 124.43333333333334,
-          "end": 133.83333333333334,
+          "start": 110.7,
+          "end": 120.10000000000001,
           "duration": 9.4,
           "audioDuration": {
             "zh": 8.784,
@@ -277,8 +263,8 @@
         },
         {
           "id": "site-1",
-          "start": 133.83333333333334,
-          "end": 143.93333333333334,
+          "start": 120.10000000000001,
+          "end": 130.20000000000002,
           "duration": 10.1,
           "audioDuration": {
             "zh": 9.48,
@@ -291,8 +277,8 @@
         },
         {
           "id": "site-2",
-          "start": 143.93333333333334,
-          "end": 154.5,
+          "start": 130.20000000000002,
+          "end": 140.76666666666668,
           "duration": 10.566666666666666,
           "audioDuration": {
             "zh": 9.456,
@@ -304,8 +290,8 @@
           }
         }
       ],
-      "end": 154.5,
-      "duration": 30.066666666666663
+      "end": 140.76666666666668,
+      "duration": 30.066666666666677
     },
     {
       "id": "compare",
@@ -314,12 +300,12 @@
         "zh": "同长度为何只有一条入选？",
         "en": "Why flag only one of two equal wires?"
       },
-      "start": 154.5,
+      "start": 140.76666666666668,
       "units": [
         {
           "id": "compare-0",
-          "start": 154.5,
-          "end": 163.96666666666667,
+          "start": 140.76666666666668,
+          "end": 150.23333333333335,
           "duration": 9.466666666666667,
           "audioDuration": {
             "zh": 8.688,
@@ -332,8 +318,8 @@
         },
         {
           "id": "compare-1",
-          "start": 163.96666666666667,
-          "end": 173.3,
+          "start": 150.23333333333335,
+          "end": 159.5666666666667,
           "duration": 9.333333333333334,
           "audioDuration": {
             "zh": 8.712,
@@ -346,8 +332,8 @@
         },
         {
           "id": "compare-2",
-          "start": 173.3,
-          "end": 182.33333333333334,
+          "start": 159.5666666666667,
+          "end": 168.60000000000002,
           "duration": 9.033333333333333,
           "audioDuration": {
             "zh": 8.4,
@@ -359,7 +345,7 @@
           }
         }
       ],
-      "end": 182.33333333333334,
+      "end": 168.60000000000002,
       "duration": 27.833333333333343
     },
     {
@@ -369,12 +355,12 @@
         "zh": "把线电容与接收负载的贡献分开",
         "en": "Separate wire and receiver contributions"
       },
-      "start": 182.33333333333334,
+      "start": 168.60000000000002,
       "units": [
         {
           "id": "terms-0",
-          "start": 182.33333333333334,
-          "end": 192.33333333333334,
+          "start": 168.60000000000002,
+          "end": 178.60000000000002,
           "duration": 10.0,
           "audioDuration": {
             "zh": 9.384,
@@ -387,8 +373,8 @@
         },
         {
           "id": "terms-1",
-          "start": 192.33333333333334,
-          "end": 203.16666666666669,
+          "start": 178.60000000000002,
+          "end": 189.43333333333337,
           "duration": 10.833333333333334,
           "audioDuration": {
             "zh": 10.224,
@@ -400,7 +386,7 @@
           }
         }
       ],
-      "end": 203.16666666666669,
+      "end": 189.43333333333337,
       "duration": 20.833333333333343
     },
     {
@@ -410,12 +396,12 @@
         "zh": "把长度翻倍试试",
         "en": "Double the wire length"
       },
-      "start": 203.16666666666669,
+      "start": 189.43333333333337,
       "units": [
         {
           "id": "lengths-0",
-          "start": 203.16666666666669,
-          "end": 214.23333333333335,
+          "start": 189.43333333333337,
+          "end": 200.50000000000003,
           "duration": 11.066666666666666,
           "audioDuration": {
             "zh": 10.44,
@@ -428,8 +414,8 @@
         },
         {
           "id": "lengths-1",
-          "start": 214.23333333333335,
-          "end": 224.4,
+          "start": 200.50000000000003,
+          "end": 210.66666666666669,
           "duration": 10.166666666666666,
           "audioDuration": {
             "zh": 9.408,
@@ -442,8 +428,8 @@
         },
         {
           "id": "lengths-2",
-          "start": 224.4,
-          "end": 234.20000000000002,
+          "start": 210.66666666666669,
+          "end": 220.4666666666667,
           "duration": 9.8,
           "audioDuration": {
             "zh": 9.144,
@@ -455,90 +441,63 @@
           }
         }
       ],
-      "end": 234.20000000000002,
+      "end": 220.4666666666667,
       "duration": 31.03333333333333
     },
     {
-      "id": "resistance",
-      "kind": "resistance",
+      "id": "parameters",
+      "kind": "parameters",
       "title": {
-        "zh": "只改变单位电阻",
-        "en": "Vary resistance alone"
+        "zh": "并排比较电阻和电容的影响",
+        "en": "Compare resistance and capacitance side by side"
       },
-      "start": 234.20000000000002,
+      "start": 220.4666666666667,
       "units": [
         {
-          "id": "resistance-0",
-          "start": 234.20000000000002,
-          "end": 243.60000000000002,
-          "duration": 9.4,
+          "id": "parameters-0",
+          "start": 220.4666666666667,
+          "end": 233.7666666666667,
+          "duration": 13.3,
           "audioDuration": {
-            "zh": 7.992,
-            "en": 8.784
+            "zh": 10.176,
+            "en": 12.672
           },
           "text": {
-            "zh": "固定长度四、单位电容一和负载一。只将单位电阻依次设为零点五、一和二。",
-            "en": "Hold length at four, unit capacitance at one and load at one. Set unit resistance to one half, one, then two."
+            "zh": "两边共用基线：长度四，单位电阻、电容和终点负载均为一，估计值四十四。每次只改一个参数。",
+            "en": "Both panels share a baseline: length four, with unit resistance, unit capacitance and receiver load all one. The estimate is forty-four. Change one parameter at a time."
           }
         },
         {
-          "id": "resistance-1",
-          "start": 243.60000000000002,
-          "end": 254.23333333333335,
-          "duration": 10.633333333333333,
+          "id": "parameters-1",
+          "start": 233.7666666666667,
+          "end": 244.20000000000005,
+          "duration": 10.433333333333334,
           "audioDuration": {
             "zh": 9.696,
-            "en": 10.008
+            "en": 9.816
           },
           "text": {
-            "zh": "估计值依次为二十二、四十四、八十八。电阻乘在括号外，所以两种电容贡献一起按比例变化。",
-            "en": "The estimates are twenty-two, forty-four and eighty-eight. Resistance multiplies the entire expression, scaling both contributions together."
-          }
-        }
-      ],
-      "end": 254.23333333333335,
-      "duration": 20.03333333333333
-    },
-    {
-      "id": "capacitance",
-      "kind": "capacitance",
-      "title": {
-        "zh": "只改变单位电容",
-        "en": "Vary wire capacitance alone"
-      },
-      "start": 254.23333333333335,
-      "units": [
-        {
-          "id": "capacitance-0",
-          "start": 254.23333333333335,
-          "end": 264.8666666666667,
-          "duration": 10.633333333333333,
-          "audioDuration": {
-            "zh": 9.792,
-            "en": 10.008
-          },
-          "text": {
-            "zh": "这次让单位电阻固定为一，只将单位电容从零点五调到一，再调到二。长度和接收器保持原样。",
-            "en": "This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged."
+            "zh": "左边只改单位电阻，零点五、一、二对应二十二、四十四、八十八。线项和负载项一起缩放。",
+            "en": "On the left, resistance one half, one and two gives twenty-two, forty-four and eighty-eight. The wire and receiver terms scale together."
           }
         },
         {
-          "id": "capacitance-1",
-          "start": 264.8666666666667,
-          "end": 275.9666666666667,
-          "duration": 11.1,
+          "id": "parameters-2",
+          "start": 244.20000000000005,
+          "end": 257.9333333333334,
+          "duration": 13.733333333333333,
           "audioDuration": {
-            "zh": 10.008,
-            "en": 10.008
+            "zh": 9.888,
+            "en": 13.128
           },
           "text": {
-            "zh": "三次估计为二十六点四、四十四、七十九点二。金色的负载项始终是八点八，只有线项发生变化。",
-            "en": "The estimates are twenty-six point four, forty-four and seventy-nine point two. The gold load term stays at eight point eight while the wire term changes."
+            "zh": "右边只改单位电容，得到二十六点四、四十四、七十九点二。负载项始终是八点八，只有线项改变。",
+            "en": "On the right, varying wire capacitance gives twenty-six point four, forty-four and seventy-nine point two. The receiver term stays at eight point eight. Only the wire term changes."
           }
         }
       ],
-      "end": 275.9666666666667,
-      "duration": 21.73333333333335
+      "end": 257.9333333333334,
+      "duration": 37.4666666666667
     },
     {
       "id": "boundary",
@@ -547,12 +506,12 @@
         "zh": "移动阈值能省下多少候选？",
         "en": "How many candidates survive each limit?"
       },
-      "start": 275.9666666666667,
+      "start": 257.9333333333334,
       "units": [
         {
           "id": "boundary-0",
-          "start": 275.9666666666667,
-          "end": 288.23333333333335,
+          "start": 257.9333333333334,
+          "end": 270.20000000000005,
           "duration": 12.266666666666667,
           "audioDuration": {
             "zh": 10.416,
@@ -565,8 +524,8 @@
         },
         {
           "id": "boundary-1",
-          "start": 288.23333333333335,
-          "end": 299.6666666666667,
+          "start": 270.20000000000005,
+          "end": 281.6333333333334,
           "duration": 11.433333333333334,
           "audioDuration": {
             "zh": 8.832,
@@ -579,8 +538,8 @@
         },
         {
           "id": "boundary-2",
-          "start": 299.6666666666667,
-          "end": 308.93333333333334,
+          "start": 281.6333333333334,
+          "end": 290.90000000000003,
           "duration": 9.266666666666667,
           "audioDuration": {
             "zh": 8.616,
@@ -592,7 +551,7 @@
           }
         }
       ],
-      "end": 308.93333333333334,
+      "end": 290.90000000000003,
       "duration": 32.96666666666664
     },
     {
@@ -602,12 +561,12 @@
         "zh": "显示相等时，程序比较什么？",
         "en": "What exactly does the program compare?"
       },
-      "start": 308.93333333333334,
+      "start": 290.90000000000003,
       "units": [
         {
           "id": "tolerance-0",
-          "start": 308.93333333333334,
-          "end": 317.06666666666666,
+          "start": 290.90000000000003,
+          "end": 299.03333333333336,
           "duration": 8.133333333333333,
           "audioDuration": {
             "zh": 7.32,
@@ -620,8 +579,8 @@
         },
         {
           "id": "tolerance-1",
-          "start": 317.06666666666666,
-          "end": 326.76666666666665,
+          "start": 299.03333333333336,
+          "end": 308.73333333333335,
           "duration": 9.7,
           "audioDuration": {
             "zh": 8.952,
@@ -634,8 +593,8 @@
         },
         {
           "id": "tolerance-2",
-          "start": 326.76666666666665,
-          "end": 337.0333333333333,
+          "start": 308.73333333333335,
+          "end": 319.0,
           "duration": 10.266666666666667,
           "audioDuration": {
             "zh": 9.432,
@@ -647,7 +606,7 @@
           }
         }
       ],
-      "end": 337.0333333333333,
+      "end": 319.0,
       "duration": 28.099999999999966
     },
     {
@@ -657,12 +616,12 @@
         "zh": "同一位置的两条记录",
         "en": "Two records at the same site"
       },
-      "start": 337.0333333333333,
+      "start": 319.0,
       "units": [
         {
           "id": "identity-0",
-          "start": 337.0333333333333,
-          "end": 347.4,
+          "start": 319.0,
+          "end": 329.3666666666667,
           "duration": 10.366666666666667,
           "audioDuration": {
             "zh": 9.552,
@@ -675,8 +634,8 @@
         },
         {
           "id": "identity-1",
-          "start": 347.4,
-          "end": 357.43333333333334,
+          "start": 329.3666666666667,
+          "end": 339.40000000000003,
           "duration": 10.033333333333333,
           "audioDuration": {
             "zh": 9.336,
@@ -689,8 +648,8 @@
         },
         {
           "id": "identity-2",
-          "start": 357.43333333333334,
-          "end": 367.43333333333334,
+          "start": 339.40000000000003,
+          "end": 349.40000000000003,
           "duration": 10.0,
           "audioDuration": {
             "zh": 9.168,
@@ -702,7 +661,7 @@
           }
         }
       ],
-      "end": 367.43333333333334,
+      "end": 349.40000000000003,
       "duration": 30.400000000000034
     },
     {
@@ -712,12 +671,12 @@
         "zh": "十六条边究竟检查几次？",
         "en": "Count checks on sixteen edges"
       },
-      "start": 367.43333333333334,
+      "start": 349.40000000000003,
       "units": [
         {
           "id": "scale-0",
-          "start": 367.43333333333334,
-          "end": 378.1,
+          "start": 349.40000000000003,
+          "end": 360.0666666666667,
           "duration": 10.666666666666666,
           "audioDuration": {
             "zh": 9.096,
@@ -730,8 +689,8 @@
         },
         {
           "id": "scale-1",
-          "start": 378.1,
-          "end": 387.20000000000005,
+          "start": 360.0666666666667,
+          "end": 369.16666666666674,
           "duration": 9.1,
           "audioDuration": {
             "zh": 7.8,
@@ -744,8 +703,8 @@
         },
         {
           "id": "scale-2",
-          "start": 387.20000000000005,
-          "end": 398.2666666666667,
+          "start": 369.16666666666674,
+          "end": 380.2333333333334,
           "duration": 11.066666666666666,
           "audioDuration": {
             "zh": 10.464,
@@ -757,7 +716,7 @@
           }
         }
       ],
-      "end": 398.2666666666667,
+      "end": 380.2333333333334,
       "duration": 30.83333333333337
     },
     {
@@ -767,12 +726,12 @@
         "zh": "退化边界会触发插入吗？",
         "en": "Can a degenerate edge trigger insertion?"
       },
-      "start": 398.2666666666667,
+      "start": 380.2333333333334,
       "units": [
         {
           "id": "zero-0",
-          "start": 398.2666666666667,
-          "end": 407.9666666666667,
+          "start": 380.2333333333334,
+          "end": 389.9333333333334,
           "duration": 9.7,
           "audioDuration": {
             "zh": 8.184,
@@ -785,8 +744,8 @@
         },
         {
           "id": "zero-1",
-          "start": 407.9666666666667,
-          "end": 418.6,
+          "start": 389.9333333333334,
+          "end": 400.5666666666667,
           "duration": 10.633333333333333,
           "audioDuration": {
             "zh": 9.864,
@@ -798,7 +757,7 @@
           }
         }
       ],
-      "end": 418.6,
+      "end": 400.5666666666667,
       "duration": 20.333333333333314
     },
     {
@@ -808,12 +767,12 @@
         "zh": "这次筛查能看到多远？",
         "en": "How far can an edge see?"
       },
-      "start": 418.6,
+      "start": 400.5666666666667,
       "units": [
         {
           "id": "branch-0",
-          "start": 418.6,
-          "end": 429.93333333333334,
+          "start": 400.5666666666667,
+          "end": 411.90000000000003,
           "duration": 11.333333333333334,
           "audioDuration": {
             "zh": 8.568,
@@ -826,8 +785,8 @@
         },
         {
           "id": "branch-1",
-          "start": 429.93333333333334,
-          "end": 440.4666666666667,
+          "start": 411.90000000000003,
+          "end": 422.4333333333334,
           "duration": 10.533333333333333,
           "audioDuration": {
             "zh": 8.688,
@@ -840,8 +799,8 @@
         },
         {
           "id": "branch-2",
-          "start": 440.4666666666667,
-          "end": 449.0666666666667,
+          "start": 422.4333333333334,
+          "end": 431.0333333333334,
           "duration": 8.6,
           "audioDuration": {
             "zh": 7.464,
@@ -853,7 +812,7 @@
           }
         }
       ],
-      "end": 449.0666666666667,
+      "end": 431.0333333333334,
       "duration": 30.466666666666697
     },
     {
@@ -863,39 +822,39 @@
         "zh": "用一个参数检验你的预测",
         "en": "Test your prediction with one parameter"
       },
-      "start": 449.0666666666667,
+      "start": 431.0333333333334,
       "units": [
         {
           "id": "finish-0",
-          "start": 449.0666666666667,
-          "end": 460.1000000000001,
-          "duration": 11.033333333333333,
+          "start": 431.0333333333334,
+          "end": 440.0666666666668,
+          "duration": 9.033333333333333,
           "audioDuration": {
-            "zh": 9.912,
-            "en": 9.768
+            "zh": 8.064,
+            "en": 8.232
           },
           "text": {
-            "zh": "在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。",
-            "en": "Choose the limit of ninety-six in the lab. Change only the S two load from one point two to one point five. Predict the additional record."
+            "zh": "在阈值九十六的情境，只把 S2 负载从一点二改为一点五。先预测新增的记录。",
+            "en": "At a limit of ninety-six, change only the S two load from one point two to one point five. Predict the new record."
           }
         },
         {
           "id": "finish-1",
-          "start": 460.1000000000001,
-          "end": 472.5333333333334,
-          "duration": 12.433333333333334,
+          "start": 440.0666666666668,
+          "end": 449.9000000000001,
+          "duration": 9.833333333333334,
           "audioDuration": {
-            "zh": 10.824,
-            "en": 11.808
+            "zh": 8.4,
+            "en": 9.216
           },
           "text": {
-            "zh": "两条长边此时同长同负载，都产生候选。用边编号、估计值和位置解释你的预测，再用独立 Python 核对。",
-            "en": "The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python."
+            "zh": "两条长边现在同长同负载，都产生候选。用 Python 核对边编号、估计值和位置。",
+            "en": "Both long edges now have equal lengths and loads, so both yield candidates. Check their edge IDs, estimates and sites in Python."
           }
         }
       ],
-      "end": 472.5333333333334,
-      "duration": 23.466666666666697
+      "end": 449.9000000000001,
+      "duration": 18.866666666666674
     }
   ]
 }

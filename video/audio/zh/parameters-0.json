@@ -1,0 +1,6 @@
+{
+  "digest": "689d86303fd516b243b66bc293415e1dcd61bd0874a5f7f05a94152c6fd71149",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "两边共用基线：长度四，单位电阻、电容和终点负载均为一，估计值四十四。每次只改一个参数。",
+  "semantic_id": "parameters-0"
+}

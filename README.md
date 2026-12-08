@@ -8,7 +8,7 @@ A bilingual interactive lesson on slew-driven buffer insertion, adapted from [th
 python3 scripts/serve.py --port 8197
 ```
 
-Learners trace each original edge once, edit coordinates/RC/load/limit, step through placements, compare a branch-load counterexample, check six predictions, and run the independent reference in a real CPython Web Worker. All sounds, pictures, subtitles and narration are provided in Chinese and English. The expanded film follows a full pass at threshold 96, then isolates length, load, resistance, capacitance and threshold in controlled experiments. Its 18 scenes contain 47 semantic narration units. It and the Python runtime load on demand.
+Learners trace each original edge once, edit coordinates/RC/load/limit, step through placements, compare a branch-load counterexample, check six predictions, and run the independent reference in a real CPython Web Worker. All sounds, pictures, subtitles and narration are provided in Chinese and English. The expanded film follows a full pass at threshold 96, then isolates length, load, resistance, capacitance and threshold in controlled experiments. Its 17 scenes contain 45 semantic narration units. It and the Python runtime load on demand.
 
 ## Model
 
@@ -43,4 +43,4 @@ Run scripts/speech.py only when changing the paired narration. Its external TTS 
 
 New code uses MIT. New teaching text and animation use CC BY 4.0. Project deployment status is recorded in PROGRESS.md.
 
-本轮算法深讲版：18 个场景、47 个配对讲解单元；每种语言约 7.88 分钟。同步伪代码、数值对照与多角度案例见 [视频教学设计](docs/video-depth-design.md)。
+本轮算法深讲版：17 个场景、45 个配对讲解单元；每种语言约 7.50 分钟。同步伪代码、数值对照与多角度案例见 [视频教学设计](docs/video-depth-design.md)。

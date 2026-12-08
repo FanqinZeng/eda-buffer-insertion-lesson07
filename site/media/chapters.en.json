@@ -6,87 +6,82 @@
   },
   {
     "id": "queue",
-    "start": 27.733333333333334,
+    "start": 18.333333333333332,
     "title": "Turn the decision into six lines"
   },
   {
     "id": "first",
-    "start": 55.733333333333334,
+    "start": 42.0,
     "title": "Why does the first edge pass?"
   },
   {
     "id": "length",
-    "start": 77.06666666666668,
+    "start": 63.333333333333336,
     "title": "Measure the second edge"
   },
   {
     "id": "rc",
-    "start": 95.63333333333334,
+    "start": 81.9,
     "title": "Build the transition estimate"
   },
   {
     "id": "site",
-    "start": 124.43333333333334,
+    "start": 110.7,
     "title": "Locate the violating edge’s candidate"
   },
   {
     "id": "compare",
-    "start": 154.5,
+    "start": 140.76666666666668,
     "title": "Why flag only one of two equal wires?"
   },
   {
     "id": "terms",
-    "start": 182.33333333333334,
+    "start": 168.60000000000002,
     "title": "Separate wire and receiver contributions"
   },
   {
     "id": "lengths",
-    "start": 203.16666666666669,
+    "start": 189.43333333333337,
     "title": "Double the wire length"
   },
   {
-    "id": "resistance",
-    "start": 234.20000000000002,
-    "title": "Vary resistance alone"
-  },
-  {
-    "id": "capacitance",
-    "start": 254.23333333333335,
-    "title": "Vary wire capacitance alone"
+    "id": "parameters",
+    "start": 220.4666666666667,
+    "title": "Compare resistance and capacitance side by side"
   },
   {
     "id": "boundary",
-    "start": 275.9666666666667,
+    "start": 257.9333333333334,
     "title": "How many candidates survive each limit?"
   },
   {
     "id": "tolerance",
-    "start": 308.93333333333334,
+    "start": 290.90000000000003,
     "title": "What exactly does the program compare?"
   },
   {
     "id": "identity",
-    "start": 337.0333333333333,
+    "start": 319.0,
     "title": "Two records at the same site"
   },
   {
     "id": "scale",
-    "start": 367.43333333333334,
+    "start": 349.40000000000003,
     "title": "Count checks on sixteen edges"
   },
   {
     "id": "zero",
-    "start": 398.2666666666667,
+    "start": 380.2333333333334,
     "title": "Can a degenerate edge trigger insertion?"
   },
   {
     "id": "branch",
-    "start": 418.6,
+    "start": 400.5666666666667,
     "title": "How far can an edge see?"
   },
   {
     "id": "finish",
-    "start": 449.0666666666667,
+    "start": 431.0333333333334,
     "title": "Test your prediction with one parameter"
   }
 ]

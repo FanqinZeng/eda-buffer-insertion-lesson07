@@ -10,23 +10,21 @@ This tree has three edges. With a transition time limit of ninety-six, which edg
 
 Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates.
 
-Make a prediction before calculating. Keep each measurement, decision and candidate location for the next design check.
+
+
+## 00:00:18.333 · Turn the decision into six lines
 
 
 
-## 00:00:27.733 · Turn the decision into six lines
+Index the nodes by name, then start at e zero and take edges in input order.
 
-
-
-Index the nodes by name. Take one edge in input order. The cursor starts on the first original edge.
-
-Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint.
+Read its routed length, resistance and capacitance per unit length, and endpoint load.
 
 Compute transition time before comparing it. Append a record only for a violation. Either way, advance to the next original edge.
 
 
 
-## 00:00:55.733 · Why does the first edge pass?
+## 00:00:42.000 · Why does the first edge pass?
 
 
 
@@ -36,7 +34,7 @@ Multiply two point two by four, then by five. Forty-four passes the limit of nin
 
 
 
-## 00:01:17.067 · Measure the second edge
+## 00:01:03.333 · Measure the second edge
 
 
 
@@ -46,7 +44,7 @@ Now move from a vertical coordinate of four to two. Add two units, giving a Manh
 
 
 
-## 00:01:35.633 · Build the transition estimate
+## 00:01:21.900 · Build the transition estimate
 
 
 
@@ -58,7 +56,7 @@ Multiply resistance and total capacitance by the first-order factor of two point
 
 
 
-## 00:02:04.433 · Locate the violating edge’s candidate
+## 00:01:50.700 · Locate the violating edge’s candidate
 
 
 
@@ -70,7 +68,7 @@ The teacher code averages the coordinates, giving seven, three. That cross is of
 
 
 
-## 00:02:34.500 · Why flag only one of two equal wires?
+## 00:02:20.767 · Why flag only one of two equal wires?
 
 
 
@@ -82,7 +80,7 @@ A length-only rule treats those two wires alike. Including their loads singles o
 
 
 
-## 00:03:02.333 · Separate wire and receiver contributions
+## 00:02:48.600 · Separate wire and receiver contributions
 
 
 
@@ -92,7 +90,7 @@ The gold term comes from receiver load. With that load fixed, it grows linearly 
 
 
 
-## 00:03:23.167 · Double the wire length
+## 00:03:09.433 · Double the wire length
 
 
 
@@ -104,27 +102,19 @@ At length eight the total reaches one hundred fifty-eight point four. Compare al
 
 
 
-## 00:03:54.200 · Vary resistance alone
+## 00:03:40.467 · Compare resistance and capacitance side by side
 
 
 
-Hold length at four, unit capacitance at one and load at one. Set unit resistance to one half, one, then two.
+Both panels share a baseline: length four, with unit resistance, unit capacitance and receiver load all one. The estimate is forty-four. Change one parameter at a time.
 
-The estimates are twenty-two, forty-four and eighty-eight. Resistance multiplies the entire expression, scaling both contributions together.
+On the left, resistance one half, one and two gives twenty-two, forty-four and eighty-eight. The wire and receiver terms scale together.
 
-
-
-## 00:04:14.233 · Vary wire capacitance alone
+On the right, varying wire capacitance gives twenty-six point four, forty-four and seventy-nine point two. The receiver term stays at eight point eight. Only the wire term changes.
 
 
 
-This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged.
-
-The estimates are twenty-six point four, forty-four and seventy-nine point two. The gold load term stays at eight point eight while the wire term changes.
-
-
-
-## 00:04:35.967 · How many candidates survive each limit?
+## 00:04:17.933 · How many candidates survive each limit?
 
 
 
@@ -136,7 +126,7 @@ At ninety-nine all three pass. The threshold moves but the edge estimates stay f
 
 
 
-## 00:05:08.933 · What exactly does the program compare?
+## 00:04:50.900 · What exactly does the program compare?
 
 
 
@@ -148,7 +138,7 @@ Read both actual floating-point operands in the lab trace. The chart’s shorten
 
 
 
-## 00:05:37.033 · Two records at the same site
+## 00:05:19.000 · Two records at the same site
 
 
 
@@ -160,7 +150,7 @@ Turning coincident candidates into physical cells requires shared-wire and place
 
 
 
-## 00:06:07.433 · Count checks on sixteen edges
+## 00:05:49.400 · Count checks on sixteen edges
 
 
 
@@ -172,7 +162,7 @@ At the end, the counters show sixteen checks and eight candidates. With nodes in
 
 
 
-## 00:06:38.267 · Can a degenerate edge trigger insertion?
+## 00:06:20.233 · Can a degenerate edge trigger insertion?
 
 
 
@@ -182,7 +172,7 @@ Keep length four but set unit resistance to zero. Capacitance remains, yet the e
 
 
 
-## 00:06:58.600 · How far can an edge see?
+## 00:06:40.567 · How far can an edge see?
 
 
 
@@ -194,10 +184,10 @@ To verify timing after insertion, model the new wire segments and buffer electri
 
 
 
-## 00:07:29.067 · Test your prediction with one parameter
+## 00:07:11.033 · Test your prediction with one parameter
 
 
 
-Choose the limit of ninety-six in the lab. Change only the S two load from one point two to one point five. Predict the additional record.
+At a limit of ninety-six, change only the S two load from one point two to one point five. Predict the new record.
 
-The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python.
+Both long edges now have equal lengths and loads, so both yield candidates. Check their edge IDs, estimates and sites in Python.

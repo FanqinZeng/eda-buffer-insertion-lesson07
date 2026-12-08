@@ -1,0 +1,31 @@
+{
+  "revision": "gentle-pacing-20261208",
+  "status": "passed",
+  "previous_duration_seconds": 472.5333333333334,
+  "new_duration_seconds": 449.9000000000001,
+  "saved_seconds": 22.633333333333326,
+  "saved_percent": 4.789785553047398,
+  "retained_detailed_chapters": [
+    "first",
+    "length",
+    "rc",
+    "site",
+    "compare",
+    "terms",
+    "lengths",
+    "boundary",
+    "tolerance",
+    "identity",
+    "scale",
+    "zero",
+    "branch"
+  ],
+  "retained_chapter_units_and_durations": "identical",
+  "speaking_rate_and_caption_reading_rules": "unchanged",
+  "changed_sections": [
+    "shorter opening",
+    "concise queue overview",
+    "side-by-side resistance/capacitance chapter",
+    "shorter closing task"
+  ]
+}

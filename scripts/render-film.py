@@ -117,6 +117,34 @@ class Lesson:
                 self.text(lab,x+32,yy,31,MUTED,500)
                 self.text(val,x+480,yy,40,accent if i==len(data)-1 else IVORY,300)
                 self.d.line((x+32,yy+62,x+32+(735*scaled(p) if i==len(data)-1 else 735),yy+62),fill=FAINT,width=2)
+    def parameter_pair(self,u,p):
+        self.header('同一基线，每次只改变一个参数','One baseline. Change one parameter at a time.')
+        self.text('L = 4   Cload = 1   r = c = 1  →  s ≈ 44',120,326,30,IVORY,1610)
+        self.text(self.tr('线项','Wire term'),1230,326,26,TEAL,220)
+        self.text(self.tr('负载项','Receiver term'),1500,326,26,GOLD,280)
+        # Both panels use the same numerical scale and retain the common baseline.
+        scale=395/max(DATA[prefix+str(value)]['steps'][0]['slew'] for prefix in ['r','c'] for value in [.5,1,2])
+        for side,prefix in enumerate(['r','c']):
+            x=114+side*856
+            self.panel(x,373,x+824,830)
+            title=self.tr('只改单位电阻 · c = 1','Resistance only · c = 1') if side==0 else self.tr('只改单位电容 · r = 1','Capacitance only · r = 1')
+            self.tag(title,x+24,393,TEAL if u==side+1 else IVORY,775)
+            current,f=split_phase(p,3) if u==side+1 else (2,1)
+            for j,value in enumerate([.5,1,2]):
+                row=DATA[prefix+str(value)]['steps'][0];y=490+95*j
+                ready=(j==1) or u>side+1 or (u==side+1 and j<=current)
+                active=u==side+1 and j==current
+                factor=scaled(f) if active and j!=1 else 1
+                self.text(prefix+' = '+n(value),x+24,y-8,29,IVORY if ready else MUTED,145)
+                self.d.rectangle((x+185,y,x+580,y+28),fill=FAINT)
+                if ready:
+                    wire=row['wireTerm']*scale*factor
+                    load=row['loadTerm']*scale*(factor if prefix=='r' else 1)
+                    self.d.rectangle((x+185,y,x+185+wire,y+28),fill=TEAL)
+                    self.d.rectangle((x+185+wire,y,x+185+wire+load,y+28),fill=GOLD)
+                    self.text(n(row['slew']),x+608,y-10,32,GOLD if active else IVORY,180)
+            footer=self.tr('线项与负载项一起缩放','Both contributions scale') if side==0 else self.tr('负载项始终为 8.8','Receiver term stays at 8.8')
+            self.text(footer if u>=side+1 else self.tr('基线：估计值 44','Baseline estimate: 44'),x+24,774,28,MUTED,775)
     def draw(self,t):
         self.im,s=self.film.frame_shell(t);self.d=ImageDraw.Draw(self.im)
         units=s['units']
@@ -131,7 +159,7 @@ class Lesson:
             if k=='scan':
                 i=[1,split_phase(p,3)[0],1][u];self.net(i,scaled(p));self.queue(i,[])
                 if u==0:self.lines(T('设计问题','Design question'),['s(e) ≤ 96 ?',T('哪条边会超限？','Which edge will violate?')])
-                elif u==1:self.lines(T('输入','Inputs'),['D → S0 → {S1, S2}','e0   e1   e2','r, c, Cload, limit'])
+                elif u==1:self.lines(T('输入 → 候选记录','Inputs → candidate records'),['e0   e1   e2','r, c, Cload, limit','→ (edge, BUF_X1, x, y)'])
                 else:self.lines(T('输出字段','Output fields'),[T('原始边编号','Original edge ID'),T('插入前转换时间','Pre-insertion slew'),'BUF_X1, (x, y)'])
             elif k=='queue':
                 phase,_=split_phase(p,[1,2,3][u])
@@ -197,6 +225,8 @@ class Lesson:
             self.text('2.2 r c L² = '+n(r['wireTerm']),x,y+106,41,TEAL,810)
             if u:self.text('2.2 r Cload L = '+n(r['loadTerm']),926,y+106,41,GOLD,850)
             self.text('L = 4     r = c = Cload = 1',x,761,31,MUTED,1260)
+        elif k=='parameters':
+            self.parameter_pair(u,p)
         elif k in ['lengths','resistance','capacitance']:
             if k=='lengths':
                 ids=['L2','L4','L8'];labels=['L = 2','L = 4','L = 8'];idx=u;f=p

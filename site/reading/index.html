@@ -1183,133 +1183,127 @@ for limit, expected in [(8, 3), (96, 1), (99, 0)]:
 <h3>00:00:00.000 · 从哪条边开始筛查？</h3>
 <p>一棵小树有三条边。假如只允许转换时间达到九十六，你会先标记哪条边？</p>
 <p>从驱动端到分支点，再到两个接收端。输入保留每条原始边的身份，输出记录缓冲器候选。</p>
-<p>先预测，再计算。我们会同时保留测量值、判断依据和候选位置，供后续设计检查。</p>
-<h3>00:00:27.733 · 把流程写成六行伪代码</h3>
-<p>先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。</p>
-<p>沿线量长度，查单位电阻和电容，从终点读入负载。这三个数据来源各有分工。</p>
+<h3>00:00:18.333 · 把流程写成六行伪代码</h3>
+<p>按编号建好节点索引，再从 e0 开始，按顺序取边。</p>
+<p>每条边依次读取沿线长度、单位电阻电容和终点负载。</p>
 <p>算出转换时间后再比较。只有超限才添加记录，无论是否添加，都移到下一条原始边。</p>
-<h3>00:00:55.733 · 第一条边为何通过？</h3>
+<h3>00:00:42.000 · 第一条边为何通过？</h3>
 <p>第一条边从 D 到 S0，水平长度是四。单位电阻和单位电容都为一，终点负载也为一。</p>
 <p>二点二乘四，再乘五，得到四十四。它通过阈值九十六，记录列表保持为空，游标前进。</p>
-<h3>00:01:17.067 · 第二条边怎样量长？</h3>
+<h3>00:01:03.333 · 第二条边怎样量长？</h3>
 <p>第二条边起于 S0。先沿横向从五走到九，已经走了四个单位。</p>
 <p>再从纵坐标四走到二，增加两个单位。曼哈顿长度为六，每一段都按绝对距离计数。</p>
-<h3>00:01:35.633 · 线长如何变成转换时间？</h3>
+<h3>00:01:21.900 · 线长如何变成转换时间？</h3>
 <p>单位电阻乘六得到线电阻六。单位电容乘六得到线电容六，两个量物理意义不同。</p>
 <p>查接收端 S1 的负载一点五，和线电容相加得到七点五。先加电容，再乘电阻。</p>
 <p>用一阶模型的系数二点二乘以这两个量，得到约九十九。全片的时间均为归一化教学单位。</p>
-<h3>00:02:04.433 · 超限以后在哪里放候选？</h3>
+<h3>00:01:50.700 · 超限以后在哪里放候选？</h3>
 <p>九十九超过九十六加容差。现在才执行插入分支，目标是沿原布线路径走到半程。</p>
 <p>长度六的一半是三。从 S0 向右走三，到达八、四，还没转弯。这是这条边的候选位置。</p>
 <p>教师源码中，坐标取平均得到七、三。这个叉号在折线外；本站明确采用沿线长度中点。</p>
-<h3>00:02:34.500 · 同长度为何只有一条入选？</h3>
+<h3>00:02:20.767 · 同长度为何只有一条入选？</h3>
 <p>把第二条边的编号、缓冲器类型和位置记入列表。游标移到第三条边，列表保留这一项。</p>
 <p>第三条边同样长六，终点负载却只有一点二。转换时间约九十五点零四，低于九十六。</p>
 <p>只看长度，两条边会得到同一判断。加入负载，就能在这个阈值下只挑出第二条边。</p>
-<h3>00:03:02.333 · 把线电容与接收负载的贡献分开</h3>
+<h3>00:02:48.600 · 把线电容与接收负载的贡献分开</h3>
 <p>展开公式。青色部分来自线电容，它同时含有两次长度因子，因此与长度的平方成正比。</p>
 <p>金色部分来自接收端负载。负载固定时，这一部分只随长度线性增长。两段相加才是总估计。</p>
-<h3>00:03:23.167 · 把长度翻倍试试</h3>
+<h3>00:03:09.433 · 把长度翻倍试试</h3>
 <p>现在把两个单位参数和终点负载都固定为一。长度二时，线项八点八加负载项四点四，总共十三点二。</p>
 <p>长度四时，两部分变为三十五点二和八点八，合计四十四。长度翻倍，线项已经变为四倍。</p>
 <p>长度八时合计一百五十八点四。用同一把尺比较三根柱子，就能看出长线增长得有多快。</p>
-<h3>00:03:54.200 · 只改变单位电阻</h3>
-<p>固定长度四、单位电容一和负载一。只将单位电阻依次设为零点五、一和二。</p>
-<p>估计值依次为二十二、四十四、八十八。电阻乘在括号外，所以两种电容贡献一起按比例变化。</p>
-<h3>00:04:14.233 · 只改变单位电容</h3>
-<p>这次让单位电阻固定为一，只将单位电容从零点五调到一，再调到二。长度和接收器保持原样。</p>
-<p>三次估计为二十六点四、四十四、七十九点二。金色的负载项始终是八点八，只有线项发生变化。</p>
-<h3>00:04:35.967 · 移动阈值能省下多少候选？</h3>
+<h3>00:03:40.467 · 并排比较电阻和电容的影响</h3>
+<p>两边共用基线：长度四，单位电阻、电容和终点负载均为一，估计值四十四。每次只改一个参数。</p>
+<p>左边只改单位电阻，零点五、一、二对应二十二、四十四、八十八。线项和负载项一起缩放。</p>
+<p>右边只改单位电容，得到二十六点四、四十四、七十九点二。负载项始终是八点八，只有线项改变。</p>
+<h3>00:04:17.933 · 移动阈值能省下多少候选？</h3>
 <p>回到原来的三条边，固定所有电气参数。阈值为八时有三个候选；提高到四十四后，短边通过，剩两个。</p>
 <p>阈值达到九十五点零四，第三条边也通过，只剩第二条。继续升到九十六，结果仍是一个。</p>
 <p>到九十九时全部通过。阈值只移动判定线，各边的估计值没有改变，计数呈阶梯下降。</p>
-<h3>00:05:08.933 · 显示相等时，程序比较什么？</h3>
+<h3>00:04:50.900 · 显示相等时，程序比较什么？</h3>
 <p>判定使用未舍入的估计值，与阈值加十的负九次方比较。等于右侧时通过。</p>
 <p>看这两次实验，阈值都非常接近九十九。一次在容差内通过，另一次越过容差，添加候选。</p>
 <p>在实验室展开边记录，读取实际浮点比较的左右两项。用柱形图的简写数字无法复原这次判断。</p>
-<h3>00:05:37.033 · 同一位置的两条记录</h3>
+<h3>00:05:19.000 · 同一位置的两条记录</h3>
 <p>把阈值收紧到八，第二条与第三条边都超限。它们沿同一水平线先向右，再分别转向不同的终点。</p>
 <p>两条边的长度中点都在八、四。列表按边编号保存两条记录，另加根边的一条，共计三条。</p>
 <p>若要把重合候选变成实际器件，还要判断共享导线和合法摆位。这一步超出了逐边筛查。</p>
-<h3>00:06:07.433 · 十六条边究竟检查几次？</h3>
+<h3>00:05:49.400 · 十六条边究竟检查几次？</h3>
 <p>换一条十六边的链，长度一、二、三、四重复四组。阈值二十，其余三个参数都为一。</p>
 <p>第一组的后两条超限。随着游标移到下一组，已处理边不会重新进入扫描队列。</p>
 <p>结束时计数器显示十六次检查，八条候选。节点已建索引时，每条原始边只检查一次，便于快速筛查。</p>
-<h3>00:06:38.267 · 退化边界会触发插入吗？</h3>
+<h3>00:06:20.233 · 退化边界会触发插入吗？</h3>
 <p>两端同坐标，长度为零，线电阻为零。即使终点有负载，在零阈值下也通过。</p>
 <p>再保留长度四，只把单位电阻设为零。电容仍在，估计值仍为零。这揭示了模型对电阻的依赖。</p>
-<h3>00:06:58.600 · 这次筛查能看到多远？</h3>
+<h3>00:06:40.567 · 这次筛查能看到多远？</h3>
 <p>回到树上，把 S1 负载从一点五加到三。第二条边从约九十九升到一百一十八点八。</p>
 <p>根边仍然是四十四，因为它只读取 S0 的负载。这个反例指出了局部筛查遗漏的下游电容。</p>
 <p>要验证插入后的时序，需要建立新线段与缓冲器的电气模型，再分析分支负载。</p>
-<h3>00:07:29.067 · 用一个参数检验你的预测</h3>
-<p>在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。</p>
-<p>两条长边此时同长同负载，都产生候选。用边编号、估计值和位置解释你的预测，再用独立 Python 核对。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Which edge needs a buffer?</h2>
+<h3>00:07:11.033 · 用一个参数检验你的预测</h3>
+<p>在阈值九十六的情境，只把 S2 负载从一点二改为一点五。先预测新增的记录。</p>
+<p>两条长边现在同长同负载，都产生候选。用 Python 核对边编号、估计值和位置。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Which edge needs a buffer?</h2>
 <h3>00:00:00.000 · Which wire should we inspect first?</h3>
 <p>This tree has three edges. With a transition time limit of ninety-six, which edge would you flag first?</p>
 <p>Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates.</p>
-<p>Make a prediction before calculating. Keep each measurement, decision and candidate location for the next design check.</p>
-<h3>00:00:27.733 · Turn the decision into six lines</h3>
-<p>Index the nodes by name. Take one edge in input order. The cursor starts on the first original edge.</p>
-<p>Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint.</p>
+<h3>00:00:18.333 · Turn the decision into six lines</h3>
+<p>Index the nodes by name, then start at e zero and take edges in input order.</p>
+<p>Read its routed length, resistance and capacitance per unit length, and endpoint load.</p>
 <p>Compute transition time before comparing it. Append a record only for a violation. Either way, advance to the next original edge.</p>
-<h3>00:00:55.733 · Why does the first edge pass?</h3>
+<h3>00:00:42.000 · Why does the first edge pass?</h3>
 <p>The first edge runs four units from D to S zero. Both wire parameters are one, and its endpoint load is one.</p>
 <p>Multiply two point two by four, then by five. Forty-four passes the limit of ninety-six. The list stays empty and the cursor advances.</p>
-<h3>00:01:17.067 · Measure the second edge</h3>
+<h3>00:01:03.333 · Measure the second edge</h3>
 <p>The second edge starts at S zero. Travel horizontally from five to nine. The distance so far is four units.</p>
 <p>Now move from a vertical coordinate of four to two. Add two units, giving a Manhattan length of six.</p>
-<h3>00:01:35.633 · Build the transition estimate</h3>
+<h3>00:01:21.900 · Build the transition estimate</h3>
 <p>Multiply each wire parameter by six. This gives six units of resistance and six units of wire capacitance.</p>
 <p>Look up the load of one point five at S one. Add it to the wire capacitance to get seven point five.</p>
 <p>Multiply resistance and total capacitance by the first-order factor of two point two. The result is approximately ninety-nine normalized time units.</p>
-<h3>00:02:04.433 · Locate the violating edge’s candidate</h3>
+<h3>00:01:50.700 · Locate the violating edge’s candidate</h3>
 <p>Ninety-nine exceeds ninety-six plus tolerance. Enter the insertion branch and locate the halfway point along the routed wire.</p>
 <p>Half of six is three. Walk three units right from S zero to eight, four. The site lies before the bend.</p>
 <p>The teacher code averages the coordinates, giving seven, three. That cross is off the bend. This lesson uses halfway routed distance.</p>
-<h3>00:02:34.500 · Why flag only one of two equal wires?</h3>
+<h3>00:02:20.767 · Why flag only one of two equal wires?</h3>
 <p>Append the second edge, cell type and site to the list. Move to the third edge while keeping that record.</p>
 <p>The third edge also has length six, but its load is only one point two. Its estimate is about ninety-five point zero four.</p>
 <p>A length-only rule treats those two wires alike. Including their loads singles out the second edge at this limit.</p>
-<h3>00:03:02.333 · Separate wire and receiver contributions</h3>
+<h3>00:02:48.600 · Separate wire and receiver contributions</h3>
 <p>Expand the expression. The teal wire-capacitance term contains length twice, so it grows with the square of length.</p>
 <p>The gold term comes from receiver load. With that load fixed, it grows linearly with length. Add both parts for the estimate.</p>
-<h3>00:03:23.167 · Double the wire length</h3>
+<h3>00:03:09.433 · Double the wire length</h3>
 <p>Fix both wire parameters and receiver load at one. At length two, eight point eight plus four point four gives thirteen point two.</p>
 <p>At length four, the terms become thirty-five point two and eight point eight, totaling forty-four. Doubling length quadrupled the wire term.</p>
 <p>At length eight the total reaches one hundred fifty-eight point four. Compare all three bars on the same scale to see the acceleration.</p>
-<h3>00:03:54.200 · Vary resistance alone</h3>
-<p>Hold length at four, unit capacitance at one and load at one. Set unit resistance to one half, one, then two.</p>
-<p>The estimates are twenty-two, forty-four and eighty-eight. Resistance multiplies the entire expression, scaling both contributions together.</p>
-<h3>00:04:14.233 · Vary wire capacitance alone</h3>
-<p>This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged.</p>
-<p>The estimates are twenty-six point four, forty-four and seventy-nine point two. The gold load term stays at eight point eight while the wire term changes.</p>
-<h3>00:04:35.967 · How many candidates survive each limit?</h3>
+<h3>00:03:40.467 · Compare resistance and capacitance side by side</h3>
+<p>Both panels share a baseline: length four, with unit resistance, unit capacitance and receiver load all one. The estimate is forty-four. Change one parameter at a time.</p>
+<p>On the left, resistance one half, one and two gives twenty-two, forty-four and eighty-eight. The wire and receiver terms scale together.</p>
+<p>On the right, varying wire capacitance gives twenty-six point four, forty-four and seventy-nine point two. The receiver term stays at eight point eight. Only the wire term changes.</p>
+<h3>00:04:17.933 · How many candidates survive each limit?</h3>
 <p>Return to the original three edges with fixed electrical parameters. A limit of eight gives three candidates. At forty-four, the short edge passes, leaving two.</p>
 <p>At ninety-five point zero four, the third edge also passes. Only the second remains. Moving to ninety-six leaves the same single candidate.</p>
 <p>At ninety-nine all three pass. The threshold moves but the edge estimates stay fixed, so the count drops in steps.</p>
-<h3>00:05:08.933 · What exactly does the program compare?</h3>
+<h3>00:04:50.900 · What exactly does the program compare?</h3>
 <p>Compare the unrounded estimate with the limit plus one billionth. Equality with that right-hand side passes.</p>
 <p>Both limits here sit very close to ninety-nine. One passes inside tolerance, while the other crosses it and generates a candidate.</p>
 <p>Read both actual floating-point operands in the lab trace. The chart’s shortened labels do not contain enough digits to recover this decision.</p>
-<h3>00:05:37.033 · Two records at the same site</h3>
+<h3>00:05:19.000 · Two records at the same site</h3>
 <p>Tighten the limit to eight. Both outgoing edges violate. They follow the same horizontal leg before turning toward different endpoints.</p>
 <p>Both halfway sites are eight, four. Keep separate records keyed by edge, plus the root-edge record. The total is three.</p>
 <p>Turning coincident candidates into physical cells requires shared-wire and placement decisions. Those decisions come after this edge scan.</p>
-<h3>00:06:07.433 · Count checks on sixteen edges</h3>
+<h3>00:05:49.400 · Count checks on sixteen edges</h3>
 <p>Switch to a sixteen-edge chain. Lengths one through four repeat four times. The limit is twenty and all three electrical parameters are one.</p>
 <p>The last two edges of the first group violate. As the cursor enters the next group, processed edges never reenter the queue.</p>
 <p>At the end, the counters show sixteen checks and eight candidates. With nodes indexed, each original edge requires just one check.</p>
-<h3>00:06:38.267 · Can a degenerate edge trigger insertion?</h3>
+<h3>00:06:20.233 · Can a degenerate edge trigger insertion?</h3>
 <p>Coincident endpoints give zero routed length and zero wire resistance. Even with receiver load, the edge passes a zero limit.</p>
 <p>Keep length four but set unit resistance to zero. Capacitance remains, yet the estimate is zero. The model depends on resistance.</p>
-<h3>00:06:58.600 · How far can an edge see?</h3>
+<h3>00:06:40.567 · How far can an edge see?</h3>
 <p>Return to the tree. Raise the S one load from one point five to three. The second estimate rises from about ninety-nine to one hundred eighteen point eight.</p>
 <p>The root edge still reads forty-four because it only consults the load at S zero. This exposes downstream capacitance omitted by the local screen.</p>
 <p>To verify timing after insertion, model the new wire segments and buffer electrically, then analyze the branch loads.</p>
-<h3>00:07:29.067 · Test your prediction with one parameter</h3>
-<p>Choose the limit of ninety-six in the lab. Change only the S two load from one point two to one point five. Predict the additional record.</p>
-<p>The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
+<h3>00:07:11.033 · Test your prediction with one parameter</h3>
+<p>At a limit of ninety-six, change only the S two load from one point two to one point five. Predict the new record.</p>
+<p>Both long edges now have equal lengths and loads, so both yield candidates. Check their edge IDs, estimates and sites in Python.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
 node scripts/export-data.mjs
 python scripts/speech.py
 python scripts/render-film.py --stills
@@ -1317,4 +1311,4 @@ python scripts/render-film.py
 python scripts/render-film.py --lang en
 python scripts/build_reading.py
 python scripts/check-site.py
-python scripts/verify-media.py</code></pre><p data-zh="影片共472.53秒，18 个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 18 semantic scenes over 472.53 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-buffer-insertion-lesson07">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">BUFFER INSERTION / 07 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>
+python scripts/verify-media.py</code></pre><p data-zh="影片共449.90秒，17 个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 17 semantic scenes over 449.90 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-buffer-insertion-lesson07">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">BUFFER INSERTION / 07 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>

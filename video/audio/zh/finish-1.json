@@ -1,6 +1,6 @@
 {
-  "digest": "0975bdc52cda68a4c56811ea351b245d777480ca6dc18ae0df02e5eafe46058c",
+  "digest": "714be17137a77689b51d57f256fd7ede2496da593650dd957ce5397ba58e0518",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "两条长边此时同长同负载，都产生候选。用边编号、估计值和位置解释你的预测，再用独立 Python 核对。",
+  "text": "两条长边现在同长同负载，都产生候选。用 Python 核对边编号、估计值和位置。",
   "semantic_id": "finish-1"
 }

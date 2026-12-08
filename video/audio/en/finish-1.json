@@ -1,6 +1,6 @@
 {
-  "digest": "e7261c8ee3ef0a4162e043fe81a14c05edc50b7b2c9415177b16b1c6c58ca432",
+  "digest": "2558240ee1486fdf6d3ef03d279018fd94537d3219b8de6a849580dd7ef96758",
   "voice": "en-US-JennyNeural",
-  "text": "The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python.",
+  "text": "Both long edges now have equal lengths and loads, so both yield candidates. Check their edge IDs, estimates and sites in Python.",
   "semantic_id": "finish-1"
 }

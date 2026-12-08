@@ -1,6 +1,6 @@
 {
-  "digest": "cc8bc44ffc2cfc25cdb3a4b221514df99e70fa8e15a0da044983ff8e336539a3",
+  "digest": "739bc70c3d212ab959553cbfd0b81c8773e6d4a3eedbdb09104eb59016c89663",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。",
+  "text": "在阈值九十六的情境，只把 S2 负载从一点二改为一点五。先预测新增的记录。",
   "semantic_id": "finish-0"
 }

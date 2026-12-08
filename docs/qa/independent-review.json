@@ -1,15 +1,15 @@
 {
   "status": "passed",
-  "revision": "algorithm-depth-20261208",
-  "scene_count": 18,
-  "paired_semantic_units": 47,
+  "revision": "gentle-pacing-20261208",
+  "scene_count": 17,
+  "paired_semantic_units": 45,
   "checks": [
-    "controlled comparisons and numerical claims",
-    "cue-synchronized code, edge and queue identities",
-    "numeric time-axis spacing and recursive drawing phases",
-    "supported font glyphs and representative final encoded frames",
-    "actual375px bilingual captions for both voices",
-    "caption off, restore, native fullscreen and return"
+    "13 detailed chapters retain identical narration and unit durations",
+    "only22.63seconds removed (4.79percent), no rate increase",
+    "side-by-sideRC starts from identical baseline44 and uses shared scale",
+    "six independently computedRC comparison values match the24-fixture export",
+    "gold receiver contribution remains8.8 throughout capacitance animation",
+    "both language panel frames fit the diagram and subtitle safe regions"
   ],
   "remaining_critical_or_important": [],
   "full_human_listening": "not performed",

@@ -1,3 +1,9 @@
+# 正在轻量优化视频节奏
+
+按用户要求保留完整推演与多角度案例，仅精简开场/结尾并将电阻、电容改为并排对照。原公开版仍可用，本轮尚未发布；原深讲版验收在docs/qa/releases/depth-20261208。设计见docs/video-pacing-tune.md。
+
+## 前序发布记录
+
 # 算法深讲版已更新并公开验收
 
 2026-12-08 / Asia/Shanghai。[打开课程](https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/) · [English](https://fanqinzeng.github.io/eda-buffer-insertion-lesson07/?lang=en)。本轮按用户反馈重制两种配音影片，每种472.53秒，18个章节、47个中英配对讲解单元。同步伪代码、逐步计算、多角度案例和公平对照呈现优势及代价；字幕与讲义已同步。

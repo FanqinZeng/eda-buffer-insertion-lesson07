@@ -1,6 +1,6 @@
 {
-  "digest": "715e8fc977f9eef8e653f8d504edd0b71d480ae1ee770fa46229a6f2e7d7d560",
+  "digest": "5c61c9bf2ecb33f17a2635e763a602d48f5d8bded1be2c51bc1dcaa4dcb324b6",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "沿线量长度，查单位电阻和电容，从终点读入负载。这三个数据来源各有分工。",
+  "text": "每条边依次读取沿线长度、单位电阻电容和终点负载。",
   "semantic_id": "queue-1"
 }

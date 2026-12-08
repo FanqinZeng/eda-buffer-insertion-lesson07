@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "duration": 472.5333333333334,
+  "duration": 449.9000000000001,
   "files": [
     {
       "lang": "zh",
-      "bytes": 9863944,
-      "sha256": "337a4e795e01281d03783225ca0868a601c65253e13397baffa92cae6002bda2",
-      "mean_volume_db": -20.3,
+      "bytes": 9439527,
+      "sha256": "ab6d976654ab2ad7b754a3d683c01df41596de6002fc8088654d6b00aaafa41b",
+      "mean_volume_db": -20.4,
       "peak_db": -0.5,
       "full_decode": "passed",
       "video": "1920x1080 / 30fps / H.264",
@@ -16,10 +16,10 @@
     },
     {
       "lang": "en",
-      "bytes": 9454600,
-      "sha256": "db93b686a6cea61752931b8656a340f8346474544d60f52e6c95d931cb77878c",
+      "bytes": 9142153,
+      "sha256": "fa22b3e3d18fc4050223640f14e26718136d7b3e639cdd59f46f1bf60d2778d1",
       "mean_volume_db": -22.1,
-      "peak_db": -1.0,
+      "peak_db": -0.9,
       "full_decode": "passed",
       "video": "1920x1080 / 30fps / H.264",
       "audio": "AAC",
@@ -27,7 +27,7 @@
       "representative_frame": ".qa/encoded-en.jpg"
     }
   ],
-  "caption_units": 47,
+  "caption_units": 45,
   "human_full_listening": "not performed",
   "physical_touchscreen": "not tested"
 }
