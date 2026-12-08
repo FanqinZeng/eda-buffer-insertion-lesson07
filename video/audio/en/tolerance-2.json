@@ -1,0 +1,6 @@
+{
+  "digest": "206a1cd718fbaa8d2a21ca2f3f142b0a91b6fa3c986426380f606cd9fa0c40fc",
+  "voice": "en-US-JennyNeural",
+  "text": "Read both actual floating-point operands in the lab trace. The chart’s shortened labels do not contain enough digits to recover this decision.",
+  "semantic_id": "tolerance-2"
+}

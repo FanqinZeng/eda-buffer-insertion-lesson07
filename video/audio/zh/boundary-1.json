@@ -1,6 +1,6 @@
 {
-  "digest": "1b913ff07ee40d4579d2f5a9b8b2bd1c6babdc53840342026a3f54a43887679f",
+  "digest": "3e5459d69f88037b70915b8d6cdd32decb729e82b796be3bde4c83078ae65c2f",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "刚好相等也通过。教师实现在阈值上加十的负九次方，用于浮点比较。",
+  "text": "阈值达到九十五点零四，第三条边也通过，只剩第二条。继续升到九十六，结果仍是一个。",
   "semantic_id": "boundary-1"
 }

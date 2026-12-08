@@ -3,5 +3,6 @@
   "titles": {
     "zh": "哪条边需要缓冲器？",
     "en": "Which edge needs a buffer?"
-  }
+  },
+  "poster_scene": "compare"
 }

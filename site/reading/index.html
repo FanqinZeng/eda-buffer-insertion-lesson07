@@ -16,6 +16,18 @@
 <h3>适用范围与反例</h3>
 <p>把 S1 的负载从 1.5 提升到 3。e1 的估计升至 118.8，e0 仍为 44，因为 e0 只读取 S0 的负载。物理线路的上游驱动会受到下游分支电容影响。尽管教师源码注释提到求和，该求解器实际使用边终点的局部负载。本课夹具显式指定所有接收端负载。</p>
 <p>扫描只访问原始边，各边最多插入一次，新线段不会进入队列。连同建立节点索引，时间复杂度为 O(V+E)。输出给出候选缓冲器与插入前估计值；要检验插入后的实际约束，必须结合器件模型和下游总负载重新分析。Van Ginneken 类算法会保留下游电容与延迟的一组备选方案，进而比较组合后的目标。局部逐边启发式省去了这一步优化。</p>
+<h3>跟着伪代码检查阈值 96</h3>
+<p>先建立节点编号到坐标、负载的索引。按 e0、e1、e2 的原始顺序，逐边量长、读取参数、计算 s。将 s 与 limit + 10⁻⁹ 比较；仅当 s 严格超过右侧才记录边编号、BUF_X1 和沿线位置。然后前进到下一条输入边。</p>
+<p>e0 的估计 44 通过，候选列表为空。e1 的估计约 99，超限，加入 (e1, BUF_X1, 8, 4)。e2 的估计约 95.04，通过。最终只保留 e1。若只使用线长，两条长度均为 6 的边无法被这个规则区分；读取终点负载以后，就能解释为何只选一条。</p>
+<h3>把变量分开看</h3>
+<p>展开为 s = 2.2 r c L² + 2.2 r L Cload。第一项为线电容的贡献，第二项为接收负载的贡献。固定 r=c=Cload=1，当 L=2、4、8 时，线项分别为 8.8、35.2、140.8，负载项为 4.4、8.8、17.6，总量是 13.2、44、158.4。长度翻倍，线项变为四倍而负载项变为两倍。</p>
+<p>固定 L=4、c=Cload=1，仅令 r 为 0.5、1、2，总量是 22、44、88。因为 r 同时进入两项，两部分一起变化。反过来固定 L=4、r=Cload=1，仅令 c 为 0.5、1、2，总量是 26.4、44、79.2。金色的负载项一直是 8.8。不同实验中的柱形比例尺各自固定；跨图对照请读数值。</p>
+<h3>扫过五个阈值</h3>
+<p>保持原线网和参数，按 8、44、95.04、96、99 依次移动阈值，候选数依次为 3、2、1、1、0。三根代表 s 的柱子端点保持原位，虚线移动时，越过某个 s 的比较边界才会改变计数。</p>
+<h3>数十六条边的实际检查次数</h3>
+<p>影片中的 scale 输入是十六条边的链。长度按 1、2、3、4 重复四组，r=c=Cload=1，阈值 20。每组估计值为 4.4、13.2、26.4、44，后两条超限。实际记录为 16 次检查、8 个候选。节点已有索引时，每条原始边的决策需要一次终点查询和常数次算术运算；本站连同索引及输入校验的复杂度为 O(V+E)。这是对本站实现的操作次数分析。教师 helper 在不同步骤中重新查找边和建立节点映射，因此不能用本站的复杂度描述该 helper 的运行时间。</p>
+<h3>边界与实验迁移</h3>
+<p>零长边的 R 与 C 均为零；长度 4、r=0 时 R=0 而 C=4。两种情境下，即使 Cload=1，估计值也都是零，阈值 0 时均通过。在原始树的阈值 96 情境中，仅将 S2 负载从 1.2 提至 1.5，两条长边都会产生候选。请用实验中的边编号和实际判定行解释这次变化，再用 Python 对照。完整的 24 组输入可在下方样例数据中复制，名称 L2、r0.5、c2、scale、zeroLength、zeroR 和 equalLoads 对应这些实验。</p>
 <h3>自己复现</h3>
 <p>在实验中载入阈值 96 的情境，先预测计数，再单步检查三条边，对照独立 Python 参考的记录。选择 Python 的阈值扫描样例，将列表替换为自己的精确小数。练习要求补全超限判据，自检包含相等、容差内外与教师夹具。将 reference.py 和 examples.json 下载到同一目录即可运行 python3 reference.py。</p>
 <h3>来源</h3>
@@ -37,6 +49,18 @@
 <h3>What the scan omits</h3>
 <p>Increase the load on S1 from 1.5 to 3. The e1 estimate becomes 118.8. The e0 estimate remains 44 because its endpoint is S0. A physical upstream driver can see downstream branch capacitance. The teacher solver uses the immediate endpoint load despite a source comment mentioning a sum. The teaching fixture supplies every receiver load explicitly.</p>
 <p>Every original edge is processed once; no new segment enters the input list. The teaching decision therefore terminates in O(V+E) time including node indexing. It produces candidate buffers and their pre-insertion measurements. Recompute the resulting circuit with a buffer model and downstream capacitance to determine whether post-insertion timing meets a constraint. A Van Ginneken-style algorithm instead retains alternative downstream capacitance and delay options and compares them. That optimization solves a different problem from this scan.</p>
+<h3>Follow the pseudocode at a limit of 96</h3>
+<p>Index each node’s coordinates and load by ID. In the original order e0, e1, e2, measure length, fetch the parameters, and calculate s. Compare s to limit + 10⁻⁹. Append the edge ID, BUF_X1 and the halfway site only on strict excess. Then advance to the next input edge.</p>
+<p>Edge e0 passes at 44, leaving the list empty. Edge e1 violates at approximately 99, so append (e1, BUF_X1, 8, 4). Edge e2 passes at approximately 95.04. Only e1 remains. A length-only rule treats both length-six edges alike. Adding receiver load distinguishes the two candidates at this limit.</p>
+<h3>Isolate the variables</h3>
+<p>Expand the formula as s = 2.2 r c L² + 2.2 r L Cload. The first term comes from wire capacitance and the second from receiver load. With r=c=Cload=1, lengths 2, 4 and 8 have wire terms of 8.8, 35.2 and 140.8. Their load terms are 4.4, 8.8 and 17.6. Adding each pair gives 13.2, 44 and 158.4. Doubling length quadruples the wire term and doubles the load term.</p>
+<p>Fix L=4 and c=Cload=1. Varying r through 0.5, 1 and 2 gives totals of 22, 44 and 88 because resistance multiplies both terms. Now hold L=4 and r=Cload=1. Varying c through 0.5, 1 and 2 gives 26.4, 44 and 79.2. The gold receiver term stays at 8.8 throughout. Bars share a scale within each experiment. Use their printed values for comparisons across scenes.</p>
+<h3>Sweep five limits</h3>
+<p>With the original geometry and parameters fixed, use limits 8, 44, 95.04, 96 and 99. Their candidate counts are 3, 2, 1, 1 and 0. The ends of the bars stay fixed as the dashed limit moves. The count changes only when the effective decision boundary changes an edge’s classification.</p>
+<h3>Count a sixteen-edge pass</h3>
+<p>The scale fixture is a sixteen-edge chain with lengths 1, 2, 3 and 4 repeated four times. Hold r=c=Cload=1 and limit=20. Within each group the estimates are 4.4, 13.2, 26.4 and 44. The last two violate, giving sixteen measured checks and eight candidates over the whole chain. Once the node index exists, each original edge requires a constant number of lookups and arithmetic operations. Including indexing and validation, the classroom implementation takes O(V+E) time. This operation count applies to the indexed implementation here. The teacher helper repeatedly searches for edge IDs and rebuilds node maps, so its runtime requires its own analysis.</p>
+<h3>Boundary cases and transfer to the lab</h3>
+<p>A zero-length edge has zero wire resistance and capacitance. An edge with length four and r=0 has zero resistance but wire capacitance four. At load one and limit zero, each case passes. Return to the teacher tree at limit 96 and raise only the S2 load from 1.2 to 1.5. Both long edges now generate candidates. Explain the change using an edge ID and its actual comparison, then check it in Python. The fixture data below includes all 24 inputs. Look for L2, r0.5, c2, scale, zeroLength, zeroR and equalLoads.</p>
 <h3>Reproduce the experiment</h3>
 <p>Load Separate long edges in the lab. Predict the insertion count, advance through all three edges, and compare the trace to the independent Python reference. In Python choose the threshold sweep and replace the limits with your own precise decimals. Complete the exercise by writing the violation predicate. The included checks cover equality, both sides of tolerance and the teacher fixture. Download reference.py and examples.json together to run the reference with python3 reference.py.</p>
 <h3>Source</h3>
@@ -292,57 +316,1000 @@ for limit, expected in [(8, 3), (96, 1), (99, 0)]:
     &quot;r&quot;: 1,
     &quot;c&quot;: 1,
     &quot;limit&quot;: 8
+  },
+  &quot;L2&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 2,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;L4&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;L8&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 8,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;r0.5&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 0.5,
+    &quot;c&quot;: 1
+  },
+  &quot;c0.5&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 0.5
+  },
+  &quot;r1&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;c1&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;r2&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 2,
+    &quot;c&quot;: 1
+  },
+  &quot;c2&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 96,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 2
+  },
+  &quot;limit8&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 8
+  },
+  &quot;limit44&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 44
+  },
+  &quot;limit95.04&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 95.04
+  },
+  &quot;limit96&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 96
+  },
+  &quot;limit99&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 99
+  },
+  &quot;limit98.9999999995&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 98.9999999995
+  },
+  &quot;limit98.999999998&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.2
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 98.999999998
+  },
+  &quot;scale&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p2&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p3&quot;,
+        &quot;x&quot;: 6,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p4&quot;,
+        &quot;x&quot;: 10,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p5&quot;,
+        &quot;x&quot;: 11,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p6&quot;,
+        &quot;x&quot;: 13,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p7&quot;,
+        &quot;x&quot;: 16,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p8&quot;,
+        &quot;x&quot;: 20,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p9&quot;,
+        &quot;x&quot;: 21,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p10&quot;,
+        &quot;x&quot;: 23,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p11&quot;,
+        &quot;x&quot;: 26,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p12&quot;,
+        &quot;x&quot;: 30,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p13&quot;,
+        &quot;x&quot;: 31,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p14&quot;,
+        &quot;x&quot;: 33,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p15&quot;,
+        &quot;x&quot;: 36,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;p16&quot;,
+        &quot;x&quot;: 40,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;p1&quot;,
+        &quot;b&quot;: &quot;p2&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;p2&quot;,
+        &quot;b&quot;: &quot;p3&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e3&quot;,
+        &quot;a&quot;: &quot;p3&quot;,
+        &quot;b&quot;: &quot;p4&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e4&quot;,
+        &quot;a&quot;: &quot;p4&quot;,
+        &quot;b&quot;: &quot;p5&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e5&quot;,
+        &quot;a&quot;: &quot;p5&quot;,
+        &quot;b&quot;: &quot;p6&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e6&quot;,
+        &quot;a&quot;: &quot;p6&quot;,
+        &quot;b&quot;: &quot;p7&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e7&quot;,
+        &quot;a&quot;: &quot;p7&quot;,
+        &quot;b&quot;: &quot;p8&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e8&quot;,
+        &quot;a&quot;: &quot;p8&quot;,
+        &quot;b&quot;: &quot;p9&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e9&quot;,
+        &quot;a&quot;: &quot;p9&quot;,
+        &quot;b&quot;: &quot;p10&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e10&quot;,
+        &quot;a&quot;: &quot;p10&quot;,
+        &quot;b&quot;: &quot;p11&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e11&quot;,
+        &quot;a&quot;: &quot;p11&quot;,
+        &quot;b&quot;: &quot;p12&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e12&quot;,
+        &quot;a&quot;: &quot;p12&quot;,
+        &quot;b&quot;: &quot;p13&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e13&quot;,
+        &quot;a&quot;: &quot;p13&quot;,
+        &quot;b&quot;: &quot;p14&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e14&quot;,
+        &quot;a&quot;: &quot;p14&quot;,
+        &quot;b&quot;: &quot;p15&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e15&quot;,
+        &quot;a&quot;: &quot;p15&quot;,
+        &quot;b&quot;: &quot;p16&quot;
+      }
+    ],
+    &quot;limit&quot;: 20,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;zeroLength&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 0,
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1
+  },
+  &quot;zeroR&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;p0&quot;,
+        &quot;x&quot;: 0,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;p1&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 0,
+        &quot;load&quot;: 1
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;p0&quot;,
+        &quot;b&quot;: &quot;p1&quot;
+      }
+    ],
+    &quot;limit&quot;: 0,
+    &quot;r&quot;: 0,
+    &quot;c&quot;: 1
+  },
+  &quot;equalLoads&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 0
+      },
+      {
+        &quot;id&quot;: &quot;S0&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 4,
+        &quot;load&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;S1&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2,
+        &quot;load&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S2&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6,
+        &quot;load&quot;: 1.5
+      }
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;e0&quot;,
+        &quot;a&quot;: &quot;D&quot;,
+        &quot;b&quot;: &quot;S0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e1&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S1&quot;
+      },
+      {
+        &quot;id&quot;: &quot;e2&quot;,
+        &quot;a&quot;: &quot;S0&quot;,
+        &quot;b&quot;: &quot;S2&quot;
+      }
+    ],
+    &quot;r&quot;: 1,
+    &quot;c&quot;: 1,
+    &quot;limit&quot;: 96
   }
 }
 </code></pre></section><section id="transcript-zh"><h2>哪条边需要缓冲器？</h2>
-<h3>00:00:00.000 · 逐边检查哪根线需要缓冲</h3>
-<p>从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。</p>
-<p>每次只看高亮的边。估计插入前的转换时间，再决定是否放一个缓冲器。</p>
-<h3>00:00:18.033 · 沿折线量长度</h3>
-<p>从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。</p>
-<p>相同端点之间，直线距离会低估这里采用的布线长度。</p>
-<h3>00:00:33.033 · 从长度算到转换时间</h3>
-<p>每单位电阻和电容都设为一。长度为六，这段线的电阻和线电容就都是六。</p>
-<p>再加终点负载一点五。二点二乘六，再乘七点五，得到九十九个归一化时间单位。</p>
-<h3>00:00:50.867 · 同一阈值检查三条边</h3>
-<p>三条线的估计值分别是四十四、九十九和九十五点零四。虚线是八，每条边都需要插入。</p>
-<p>最后两条边一样长。两根柱子的差来自接收端的负载。</p>
-<h3>00:01:09.033 · 把缓冲器放在线上</h3>
-<p>从 S0 沿原路线走总长的一半，也就是三格。将缓冲器放在坐标八、四。</p>
-<p>两个坐标分别取平均会得到七、三。叉号落在折线外，所以本站用沿线长度中点。</p>
-<h3>00:01:26.733 · 移动阈值观察判定</h3>
-<p>逐渐提高阈值，短边先通过，然后是负载较轻的长边。阈值到九十九时，插入数为零。</p>
-<p>刚好相等也通过。教师实现在阈值上加十的负九次方，用于浮点比较。</p>
-<h3>00:01:45.267 · 分支负载的反例</h3>
-<p>把 S1 的负载从一点五提高到三。指向它的边估计值升高，另一条分支保持原值。</p>
-<p>根边还是四十四。这个局部模型只读终点负载，忽略分支后面的总负载。</p>
-<h3>00:02:04.667 · 一次扫描在哪里停止</h3>
-<p>扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。</p>
-<p>现在把实验阈值设为九十六。先预测哪条边会留下一个缓冲器，再逐步检查。插入后的时序还需另行分析。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Which edge needs a buffer?</h2>
-<h3>00:00:00.000 · Which wire needs a buffer?</h3>
-<p>Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges.</p>
-<p>Follow the highlighted edge. Estimate its transition time before insertion, then decide whether to place one buffer.</p>
-<h3>00:00:18.033 · Measure along the bend</h3>
-<p>From S zero to S one, go four units right and two down. The Manhattan length is six.</p>
-<p>A straight line between the endpoints would underestimate the routed length in this model.</p>
-<h3>00:00:33.033 · Turn length into transition time</h3>
-<p>With unit resistance and capacitance per length, a length of six gives six units of each.</p>
-<p>Add the endpoint load of one point five. Two point two times six times seven point five gives ninety-nine normalized time units.</p>
-<h3>00:00:50.867 · Compare three edges with one limit</h3>
-<p>The estimates are forty-four, ninety-nine and ninety-five point zero four. The dashed limit is eight. Each edge gets a buffer.</p>
-<p>The final two wires have equal lengths. Their bars differ because their receivers have different loads.</p>
-<h3>00:01:09.033 · Place the buffer on the wire</h3>
-<p>Walk three units from S zero, halfway along the route. Place the buffer at eight, four.</p>
-<p>Averaging the endpoint coordinates gives seven, three. The cross falls off the wire, so this lesson uses half the routed length.</p>
-<h3>00:01:26.733 · Move the limit through a decision</h3>
-<p>Raise the limit. The short edge passes first, then the lighter long edge. At ninety-nine, the insertion count is zero.</p>
-<p>Equality passes. The teacher implementation adds one billionth to the limit for the floating-point comparison.</p>
-<h3>00:01:45.267 · Test what the branch can see</h3>
-<p>Raise the load at S one from one point five to three. Its incoming edge estimate rises. The sibling branch keeps its value.</p>
-<p>The root edge still reads forty-four. This local model uses the immediate endpoint load and omits the combined downstream load.</p>
-<h3>00:02:04.667 · Know when the scan stops</h3>
-<p>Stop after the last original edge. An edge gets at most one insertion, and new segments do not reenter the queue.</p>
-<p>Try a limit of ninety-six. Predict the single edge that gets a buffer, then step through the scan. Timing after insertion needs a separate analysis.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
+<h3>00:00:00.000 · 从哪条边开始筛查？</h3>
+<p>一棵小树有三条边。假如只允许转换时间达到九十六，你会先标记哪条边？</p>
+<p>从驱动端到分支点，再到两个接收端。输入保留每条原始边的身份，输出记录缓冲器候选。</p>
+<p>先预测，再计算。我们会同时保留测量值、判断依据和候选位置，供后续设计检查。</p>
+<h3>00:00:27.733 · 把流程写成六行伪代码</h3>
+<p>先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。</p>
+<p>沿线量长度，查单位电阻和电容，从终点读入负载。这三个数据来源各有分工。</p>
+<p>算出转换时间后再比较。只有超限才添加记录，无论是否添加，都移到下一条原始边。</p>
+<h3>00:00:55.733 · 第一条边为何通过？</h3>
+<p>第一条边从 D 到 S0，水平长度是四。单位电阻和单位电容都为一，终点负载也为一。</p>
+<p>二点二乘四，再乘五，得到四十四。它通过阈值九十六，记录列表保持为空，游标前进。</p>
+<h3>00:01:17.067 · 第二条边怎样量长？</h3>
+<p>第二条边起于 S0。先沿横向从五走到九，已经走了四个单位。</p>
+<p>再从纵坐标四走到二，增加两个单位。曼哈顿长度为六，每一段都按绝对距离计数。</p>
+<h3>00:01:35.633 · 线长如何变成转换时间？</h3>
+<p>单位电阻乘六得到线电阻六。单位电容乘六得到线电容六，两个量物理意义不同。</p>
+<p>查接收端 S1 的负载一点五，和线电容相加得到七点五。先加电容，再乘电阻。</p>
+<p>用一阶模型的系数二点二乘以这两个量，得到约九十九。全片的时间均为归一化教学单位。</p>
+<h3>00:02:04.433 · 超限以后在哪里放候选？</h3>
+<p>九十九超过九十六加容差。现在才执行插入分支，目标是沿原布线路径走到半程。</p>
+<p>长度六的一半是三。从 S0 向右走三，到达八、四，还没转弯。这是这条边的候选位置。</p>
+<p>教师源码中，坐标取平均得到七、三。这个叉号在折线外；本站明确采用沿线长度中点。</p>
+<h3>00:02:34.500 · 同长度为何只有一条入选？</h3>
+<p>把第二条边的编号、缓冲器类型和位置记入列表。游标移到第三条边，列表保留这一项。</p>
+<p>第三条边同样长六，终点负载却只有一点二。转换时间约九十五点零四，低于九十六。</p>
+<p>只看长度，两条边会得到同一判断。加入负载，就能在这个阈值下只挑出第二条边。</p>
+<h3>00:03:02.333 · 把线电容与接收负载的贡献分开</h3>
+<p>展开公式。青色部分来自线电容，它同时含有两次长度因子，因此与长度的平方成正比。</p>
+<p>金色部分来自接收端负载。负载固定时，这一部分只随长度线性增长。两段相加才是总估计。</p>
+<h3>00:03:23.167 · 把长度翻倍试试</h3>
+<p>现在把两个单位参数和终点负载都固定为一。长度二时，线项八点八加负载项四点四，总共十三点二。</p>
+<p>长度四时，两部分变为三十五点二和八点八，合计四十四。长度翻倍，线项已经变为四倍。</p>
+<p>长度八时合计一百五十八点四。用同一把尺比较三根柱子，就能看出长线增长得有多快。</p>
+<h3>00:03:54.200 · 只改变单位电阻</h3>
+<p>固定长度四、单位电容一和负载一。只将单位电阻依次设为零点五、一和二。</p>
+<p>估计值依次为二十二、四十四、八十八。电阻乘在括号外，所以两种电容贡献一起按比例变化。</p>
+<h3>00:04:14.233 · 只改变单位电容</h3>
+<p>这次让单位电阻固定为一，只将单位电容从零点五调到一，再调到二。长度和接收器保持原样。</p>
+<p>三次估计为二十六点四、四十四、七十九点二。金色的负载项始终是八点八，只有线项发生变化。</p>
+<h3>00:04:35.967 · 移动阈值能省下多少候选？</h3>
+<p>回到原来的三条边，固定所有电气参数。阈值为八时有三个候选；提高到四十四后，短边通过，剩两个。</p>
+<p>阈值达到九十五点零四，第三条边也通过，只剩第二条。继续升到九十六，结果仍是一个。</p>
+<p>到九十九时全部通过。阈值只移动判定线，各边的估计值没有改变，计数呈阶梯下降。</p>
+<h3>00:05:08.933 · 显示相等时，程序比较什么？</h3>
+<p>判定使用未舍入的估计值，与阈值加十的负九次方比较。等于右侧时通过。</p>
+<p>看这两次实验，阈值都非常接近九十九。一次在容差内通过，另一次越过容差，添加候选。</p>
+<p>在实验室展开边记录，读取实际浮点比较的左右两项。用柱形图的简写数字无法复原这次判断。</p>
+<h3>00:05:37.033 · 同一位置的两条记录</h3>
+<p>把阈值收紧到八，第二条与第三条边都超限。它们沿同一水平线先向右，再分别转向不同的终点。</p>
+<p>两条边的长度中点都在八、四。列表按边编号保存两条记录，另加根边的一条，共计三条。</p>
+<p>若要把重合候选变成实际器件，还要判断共享导线和合法摆位。这一步超出了逐边筛查。</p>
+<h3>00:06:07.433 · 十六条边究竟检查几次？</h3>
+<p>换一条十六边的链，长度一、二、三、四重复四组。阈值二十，其余三个参数都为一。</p>
+<p>第一组的后两条超限。随着游标移到下一组，已处理边不会重新进入扫描队列。</p>
+<p>结束时计数器显示十六次检查，八条候选。节点已建索引时，每条原始边只检查一次，便于快速筛查。</p>
+<h3>00:06:38.267 · 退化边界会触发插入吗？</h3>
+<p>两端同坐标，长度为零，线电阻为零。即使终点有负载，在零阈值下也通过。</p>
+<p>再保留长度四，只把单位电阻设为零。电容仍在，估计值仍为零。这揭示了模型对电阻的依赖。</p>
+<h3>00:06:58.600 · 这次筛查能看到多远？</h3>
+<p>回到树上，把 S1 负载从一点五加到三。第二条边从约九十九升到一百一十八点八。</p>
+<p>根边仍然是四十四，因为它只读取 S0 的负载。这个反例指出了局部筛查遗漏的下游电容。</p>
+<p>要验证插入后的时序，需要建立新线段与缓冲器的电气模型，再分析分支负载。</p>
+<h3>00:07:29.067 · 用一个参数检验你的预测</h3>
+<p>在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。</p>
+<p>两条长边此时同长同负载，都产生候选。用边编号、估计值和位置解释你的预测，再用独立 Python 核对。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Which edge needs a buffer?</h2>
+<h3>00:00:00.000 · Which wire should we inspect first?</h3>
+<p>This tree has three edges. With a transition time limit of ninety-six, which edge would you flag first?</p>
+<p>Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates.</p>
+<p>Make a prediction before calculating. Keep each measurement, decision and candidate location for the next design check.</p>
+<h3>00:00:27.733 · Turn the decision into six lines</h3>
+<p>Index the nodes by name. Take one edge in input order. The cursor starts on the first original edge.</p>
+<p>Measure routed length, read resistance and capacitance per unit length, and look up the load at the receiving endpoint.</p>
+<p>Compute transition time before comparing it. Append a record only for a violation. Either way, advance to the next original edge.</p>
+<h3>00:00:55.733 · Why does the first edge pass?</h3>
+<p>The first edge runs four units from D to S zero. Both wire parameters are one, and its endpoint load is one.</p>
+<p>Multiply two point two by four, then by five. Forty-four passes the limit of ninety-six. The list stays empty and the cursor advances.</p>
+<h3>00:01:17.067 · Measure the second edge</h3>
+<p>The second edge starts at S zero. Travel horizontally from five to nine. The distance so far is four units.</p>
+<p>Now move from a vertical coordinate of four to two. Add two units, giving a Manhattan length of six.</p>
+<h3>00:01:35.633 · Build the transition estimate</h3>
+<p>Multiply each wire parameter by six. This gives six units of resistance and six units of wire capacitance.</p>
+<p>Look up the load of one point five at S one. Add it to the wire capacitance to get seven point five.</p>
+<p>Multiply resistance and total capacitance by the first-order factor of two point two. The result is approximately ninety-nine normalized time units.</p>
+<h3>00:02:04.433 · Locate the violating edge’s candidate</h3>
+<p>Ninety-nine exceeds ninety-six plus tolerance. Enter the insertion branch and locate the halfway point along the routed wire.</p>
+<p>Half of six is three. Walk three units right from S zero to eight, four. The site lies before the bend.</p>
+<p>The teacher code averages the coordinates, giving seven, three. That cross is off the bend. This lesson uses halfway routed distance.</p>
+<h3>00:02:34.500 · Why flag only one of two equal wires?</h3>
+<p>Append the second edge, cell type and site to the list. Move to the third edge while keeping that record.</p>
+<p>The third edge also has length six, but its load is only one point two. Its estimate is about ninety-five point zero four.</p>
+<p>A length-only rule treats those two wires alike. Including their loads singles out the second edge at this limit.</p>
+<h3>00:03:02.333 · Separate wire and receiver contributions</h3>
+<p>Expand the expression. The teal wire-capacitance term contains length twice, so it grows with the square of length.</p>
+<p>The gold term comes from receiver load. With that load fixed, it grows linearly with length. Add both parts for the estimate.</p>
+<h3>00:03:23.167 · Double the wire length</h3>
+<p>Fix both wire parameters and receiver load at one. At length two, eight point eight plus four point four gives thirteen point two.</p>
+<p>At length four, the terms become thirty-five point two and eight point eight, totaling forty-four. Doubling length quadrupled the wire term.</p>
+<p>At length eight the total reaches one hundred fifty-eight point four. Compare all three bars on the same scale to see the acceleration.</p>
+<h3>00:03:54.200 · Vary resistance alone</h3>
+<p>Hold length at four, unit capacitance at one and load at one. Set unit resistance to one half, one, then two.</p>
+<p>The estimates are twenty-two, forty-four and eighty-eight. Resistance multiplies the entire expression, scaling both contributions together.</p>
+<h3>00:04:14.233 · Vary wire capacitance alone</h3>
+<p>This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged.</p>
+<p>The estimates are twenty-six point four, forty-four and seventy-nine point two. The gold load term stays at eight point eight while the wire term changes.</p>
+<h3>00:04:35.967 · How many candidates survive each limit?</h3>
+<p>Return to the original three edges with fixed electrical parameters. A limit of eight gives three candidates. At forty-four, the short edge passes, leaving two.</p>
+<p>At ninety-five point zero four, the third edge also passes. Only the second remains. Moving to ninety-six leaves the same single candidate.</p>
+<p>At ninety-nine all three pass. The threshold moves but the edge estimates stay fixed, so the count drops in steps.</p>
+<h3>00:05:08.933 · What exactly does the program compare?</h3>
+<p>Compare the unrounded estimate with the limit plus one billionth. Equality with that right-hand side passes.</p>
+<p>Both limits here sit very close to ninety-nine. One passes inside tolerance, while the other crosses it and generates a candidate.</p>
+<p>Read both actual floating-point operands in the lab trace. The chart’s shortened labels do not contain enough digits to recover this decision.</p>
+<h3>00:05:37.033 · Two records at the same site</h3>
+<p>Tighten the limit to eight. Both outgoing edges violate. They follow the same horizontal leg before turning toward different endpoints.</p>
+<p>Both halfway sites are eight, four. Keep separate records keyed by edge, plus the root-edge record. The total is three.</p>
+<p>Turning coincident candidates into physical cells requires shared-wire and placement decisions. Those decisions come after this edge scan.</p>
+<h3>00:06:07.433 · Count checks on sixteen edges</h3>
+<p>Switch to a sixteen-edge chain. Lengths one through four repeat four times. The limit is twenty and all three electrical parameters are one.</p>
+<p>The last two edges of the first group violate. As the cursor enters the next group, processed edges never reenter the queue.</p>
+<p>At the end, the counters show sixteen checks and eight candidates. With nodes indexed, each original edge requires just one check.</p>
+<h3>00:06:38.267 · Can a degenerate edge trigger insertion?</h3>
+<p>Coincident endpoints give zero routed length and zero wire resistance. Even with receiver load, the edge passes a zero limit.</p>
+<p>Keep length four but set unit resistance to zero. Capacitance remains, yet the estimate is zero. The model depends on resistance.</p>
+<h3>00:06:58.600 · How far can an edge see?</h3>
+<p>Return to the tree. Raise the S one load from one point five to three. The second estimate rises from about ninety-nine to one hundred eighteen point eight.</p>
+<p>The root edge still reads forty-four because it only consults the load at S zero. This exposes downstream capacitance omitted by the local screen.</p>
+<p>To verify timing after insertion, model the new wire segments and buffer electrically, then analyze the branch loads.</p>
+<h3>00:07:29.067 · Test your prediction with one parameter</h3>
+<p>Choose the limit of ninety-six in the lab. Change only the S two load from one point two to one point five. Predict the additional record.</p>
+<p>The long edges now have equal lengths and loads. Both generate candidates. Explain your prediction with edge identity, estimate and site, then verify it in Python.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
 node scripts/export-data.mjs
 python scripts/speech.py
 python scripts/render-film.py --stills
@@ -350,4 +1317,4 @@ python scripts/render-film.py
 python scripts/render-film.py --lang en
 python scripts/build_reading.py
 python scripts/check-site.py
-python scripts/verify-media.py</code></pre><p data-zh="影片共145.30秒，8 个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 8 semantic scenes over 145.30 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-buffer-insertion-lesson07">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">BUFFER INSERTION / 07 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>
+python scripts/verify-media.py</code></pre><p data-zh="影片共472.53秒，18 个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 18 semantic scenes over 472.53 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-buffer-insertion-lesson07">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">BUFFER INSERTION / 07 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>

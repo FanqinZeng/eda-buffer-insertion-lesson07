@@ -10,6 +10,7 @@ parser.add_argument('--browser',default='/Applications/Microsoft Edge.app/Conten
 args=parser.parse_args()
 base=args.url.rstrip('/')+'/'
 checks=[]
+scene_count=len(json.loads((ROOT/'video/story.json').read_text()))
 def passed(name):
     checks.append(name)
     print('PASS',name,flush=True)
@@ -78,7 +79,7 @@ with sync_playwright() as tool:
     for width in [375,390,768,1440]:
         p.set_viewport_size({'width':width,'height':900})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-        assert loc('#chapters button').count()==8 and loc('#chapters').is_visible()
+        assert loc('#chapters button').count()==scene_count and loc('#chapters').is_visible()
     passed('No horizontal overflow and all film chapters available at 375/390/768/1440')
     loc('#language').select_option('en')
     p.wait_for_function("document.querySelector('video').dataset.language==='en'")

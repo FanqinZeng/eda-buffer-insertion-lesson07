@@ -1,0 +1,6 @@
+{
+  "digest": "bc51409551b7aa6780118092e5a06109e84c173233bac5ca50d86ba41fe15436",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "先按节点编号建立索引，再按输入顺序取一条边。游标从第一条原始边开始。",
+  "semantic_id": "queue-0"
+}

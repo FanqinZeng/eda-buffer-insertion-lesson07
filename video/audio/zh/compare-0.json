@@ -1,6 +1,6 @@
 {
-  "digest": "a8ab05c1f15795e1ce0e92c80cc9d68e661d8ecf174fc34866d6e24ad33c5db1",
+  "digest": "7957aff63206279ca39c7e6095be81f4d87f9e3c3b8d7b02374b2c526545c92b",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "三条线的估计值分别是四十四、九十九和九十五点零四。虚线是八，每条边都需要插入。",
+  "text": "把第二条边的编号、缓冲器类型和位置记入列表。游标移到第三条边，列表保留这一项。",
   "semantic_id": "compare-0"
 }

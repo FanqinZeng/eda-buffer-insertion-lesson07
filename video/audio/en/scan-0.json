@@ -1,6 +1,6 @@
 {
-  "digest": "829307e962bcb7dbf2a2201e1ce4ca0f67b92930a7239c822231ff3d191f19f3",
+  "digest": "fa95c4c23a963c20aae25ed1a8be31c09f7f8515fe491ddc68794d58fdd57596",
   "voice": "en-US-JennyNeural",
-  "text": "Start at driver D, reach S zero, then branch to two receivers. The scan visits just the three original edges.",
+  "text": "This tree has three edges. With a transition time limit of ninety-six, which edge would you flag first?",
   "semantic_id": "scan-0"
 }

@@ -1,6 +1,6 @@
 {
-  "digest": "f48d9cfe87a78d576f4c0597267ce5670e610befe7ebc2859176db7916d1b830",
+  "digest": "da845e81459eab474063cb7f9eae064997a1204481a7a8604218bc6e3eb1e8f8",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "再加终点负载一点五。二点二乘六，再乘七点五，得到九十九个归一化时间单位。",
+  "text": "查接收端 S1 的负载一点五，和线电容相加得到七点五。先加电容，再乘电阻。",
   "semantic_id": "rc-1"
 }

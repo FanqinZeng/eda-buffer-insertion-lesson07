@@ -1,6 +1,6 @@
 {
-  "digest": "a482f4544d2a92dd0d8cedb31c73977a324877d8b8c48d537be53b89399a618e",
+  "digest": "4ca827c1b7203d6a85eaef64d9de5cdab66ae7bca0a0d3dbd16c24ea15eb76e8",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "从驱动端 D 出发，先到 S0，再分到两个接收端。扫描只访问图中三条原始边。",
+  "text": "一棵小树有三条边。假如只允许转换时间达到九十六，你会先标记哪条边？",
   "semantic_id": "scan-0"
 }

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "Both initial language links choose the matching film without fetching MP4",
+    "Continuous Enter moves focus to the available control at both scan boundaries",
+    "The visible round-trip operands match the actual near-boundary decision",
+    "Teacher hand trace, step/back/auto, along-route site and exact tolerance",
+    "Invalid drafts, translated diagnostics, focus, decimal coordinate preservation and branch counterexample",
+    "All six questions, explanations, focus and language switch",
+    "No horizontal overflow and all film chapters available at 375/390/768/1440",
+    "Decoded playback, chapter seek, voice switching, speed and captions",
+    "Mobile reading/Python, real CPython reference/sweep/exercise, exception, timeout, stop and live edits",
+    "Real BFCache navigation restores Worker execution",
+    "Blocked storage supports lab and Python"
+  ],
+  "errors": [],
+  "browser": "Microsoft Edge headless"
+}

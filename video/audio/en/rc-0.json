@@ -1,6 +1,6 @@
 {
-  "digest": "eae1f924d87548cd099cf7436a521f6853076e985983031ffb96584342ae6e23",
+  "digest": "fa5821089e575cb9cfdc7fdb9e1391e24ecc29da7c130e5d655df46e89670c00",
   "voice": "en-US-JennyNeural",
-  "text": "With unit resistance and capacitance per length, a length of six gives six units of each.",
+  "text": "Multiply each wire parameter by six. This gives six units of resistance and six units of wire capacitance.",
   "semantic_id": "rc-0"
 }

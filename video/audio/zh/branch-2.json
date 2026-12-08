@@ -1,0 +1,6 @@
+{
+  "digest": "7ffb85751ddc0cd789821b00c772bcc21b90da58d0554a58d572eb54a1a9e996",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "要验证插入后的时序，需要建立新线段与缓冲器的电气模型，再分析分支负载。",
+  "semantic_id": "branch-2"
+}

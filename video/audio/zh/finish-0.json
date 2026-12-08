@@ -1,6 +1,6 @@
 {
-  "digest": "0b479ac54a0db0f9f26d5e59bfc998eb49f87e147390d9cd5900c2041a856942",
+  "digest": "cc8bc44ffc2cfc25cdb3a4b221514df99e70fa8e15a0da044983ff8e336539a3",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "扫描最后一条原始边后停止。同一条边至多插一次，也不把新线段重新放回队列。",
+  "text": "在实验室选择阈值九十六的情境。只改 S2 的负载，从一点二改为一点五，先预测会多出哪条记录。",
   "semantic_id": "finish-0"
 }

@@ -1,0 +1,6 @@
+{
+  "digest": "da76f468a45d9360d81258a559bfc367b7a7b1984bfceeae860d72bc56418eee",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "看这两次实验，阈值都非常接近九十九。一次在容差内通过，另一次越过容差，添加候选。",
+  "semantic_id": "tolerance-1"
+}

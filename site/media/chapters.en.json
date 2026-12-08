@@ -2,41 +2,91 @@
   {
     "id": "scan",
     "start": 0,
-    "title": "Which wire needs a buffer?"
+    "title": "Which wire should we inspect first?"
+  },
+  {
+    "id": "queue",
+    "start": 27.733333333333334,
+    "title": "Turn the decision into six lines"
+  },
+  {
+    "id": "first",
+    "start": 55.733333333333334,
+    "title": "Why does the first edge pass?"
   },
   {
     "id": "length",
-    "start": 18.033333333333335,
-    "title": "Measure along the bend"
+    "start": 77.06666666666668,
+    "title": "Measure the second edge"
   },
   {
     "id": "rc",
-    "start": 33.03333333333333,
-    "title": "Turn length into transition time"
-  },
-  {
-    "id": "compare",
-    "start": 50.86666666666666,
-    "title": "Compare three edges with one limit"
+    "start": 95.63333333333334,
+    "title": "Build the transition estimate"
   },
   {
     "id": "site",
-    "start": 69.03333333333333,
-    "title": "Place the buffer on the wire"
+    "start": 124.43333333333334,
+    "title": "Locate the violating edge’s candidate"
+  },
+  {
+    "id": "compare",
+    "start": 154.5,
+    "title": "Why flag only one of two equal wires?"
+  },
+  {
+    "id": "terms",
+    "start": 182.33333333333334,
+    "title": "Separate wire and receiver contributions"
+  },
+  {
+    "id": "lengths",
+    "start": 203.16666666666669,
+    "title": "Double the wire length"
+  },
+  {
+    "id": "resistance",
+    "start": 234.20000000000002,
+    "title": "Vary resistance alone"
+  },
+  {
+    "id": "capacitance",
+    "start": 254.23333333333335,
+    "title": "Vary wire capacitance alone"
   },
   {
     "id": "boundary",
-    "start": 86.73333333333333,
-    "title": "Move the limit through a decision"
+    "start": 275.9666666666667,
+    "title": "How many candidates survive each limit?"
+  },
+  {
+    "id": "tolerance",
+    "start": 308.93333333333334,
+    "title": "What exactly does the program compare?"
+  },
+  {
+    "id": "identity",
+    "start": 337.0333333333333,
+    "title": "Two records at the same site"
+  },
+  {
+    "id": "scale",
+    "start": 367.43333333333334,
+    "title": "Count checks on sixteen edges"
+  },
+  {
+    "id": "zero",
+    "start": 398.2666666666667,
+    "title": "Can a degenerate edge trigger insertion?"
   },
   {
     "id": "branch",
-    "start": 105.26666666666667,
-    "title": "Test what the branch can see"
+    "start": 418.6,
+    "title": "How far can an edge see?"
   },
   {
     "id": "finish",
-    "start": 124.66666666666667,
-    "title": "Know when the scan stops"
+    "start": 449.0666666666667,
+    "title": "Test your prediction with one parameter"
   }
 ]

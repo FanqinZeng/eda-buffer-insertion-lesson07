@@ -1,6 +1,6 @@
 {
-  "digest": "b553b60af97fb5043079aa872aec71a485322e6fed6f96dee119a964604cdf67",
+  "digest": "ee0aaec8351da844c930f394b28bd28c11a3c412900298c88d9c79d1526251e2",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "相同端点之间，直线距离会低估这里采用的布线长度。",
+  "text": "再从纵坐标四走到二，增加两个单位。曼哈顿长度为六，每一段都按绝对距离计数。",
   "semantic_id": "length-1"
 }

@@ -1,6 +1,6 @@
 {
-  "digest": "f96b79bbbc794a8f35c08d1cc8eb566bdf9b4242c15764fe0315d141c1880dfa",
+  "digest": "416f7ca7b4d05d0fa51199f7f9aa4e63a6629bbc56bd055e73f0f0518b4c534c",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "每单位电阻和电容都设为一。长度为六，这段线的电阻和线电容就都是六。",
+  "text": "单位电阻乘六得到线电阻六。单位电容乘六得到线电容六，两个量物理意义不同。",
   "semantic_id": "rc-0"
 }

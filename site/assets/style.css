@@ -6,3 +6,7 @@
 .edge-row p,.edge-row small{overflow-wrap:anywhere}
 
 .hero h1{white-space:pre-line}
+
+video::cue{white-space:pre-line}
+.inline-captions{margin:.75rem 0 0;padding:1rem;background:#071c25;color:#eeeadd;font:1rem/1.65 system-ui,sans-serif;white-space:pre-line;overflow-wrap:anywhere;border-radius:4px}
+.inline-captions[hidden]{display:none}

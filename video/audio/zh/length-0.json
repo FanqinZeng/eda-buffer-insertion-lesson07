@@ -1,6 +1,6 @@
 {
-  "digest": "9f0612993ec1e38231a5bf664f842d07f19107b0ac4ead6c41cdcc47c0dce200",
+  "digest": "defbfa9901d534e7454fa9c3a3a0e690bf99e997141128aed1b60acacc41731c",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "从 S0 到 S1，先水平走四格，再向下走两格。曼哈顿长度等于六。",
+  "text": "第二条边起于 S0。先沿横向从五走到九，已经走了四个单位。",
   "semantic_id": "length-0"
 }

@@ -1,6 +1,6 @@
 {
-  "digest": "2f9a6ee26bb5e12a6b87558528b8692f3021f416feab7878438e3ee82aa125b4",
+  "digest": "fa33084e4fa158ecfdb372ece95a84f6aa930aed3cc3cbc087e8769d1e247c25",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "两个坐标分别取平均会得到七、三。叉号落在折线外，所以本站用沿线长度中点。",
+  "text": "长度六的一半是三。从 S0 向右走三，到达八、四，还没转弯。这是这条边的候选位置。",
   "semantic_id": "site-1"
 }

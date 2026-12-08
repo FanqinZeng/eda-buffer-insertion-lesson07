@@ -1,0 +1,6 @@
+{
+  "digest": "bc63bb9a0b71f2df75b4e673ff6cff60cfadee814ba4cce3983d9445b6ca7410",
+  "voice": "en-US-JennyNeural",
+  "text": "This time fix unit resistance at one. Vary unit capacitance from one half to one and then two. Keep length and receiver unchanged.",
+  "semantic_id": "capacitance-0"
+}

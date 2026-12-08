@@ -1,0 +1,6 @@
+{
+  "digest": "0898aa7e71b7cc3d22ab5d0771a535de3a0ed24d3417c5d37bbcf31f4e37dded",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "两端同坐标，长度为零，线电阻为零。即使终点有负载，在零阈值下也通过。",
+  "semantic_id": "zero-0"
+}

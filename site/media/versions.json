@@ -15,84 +15,184 @@
       {
         "id": "scan",
         "start": 0,
-        "title": "逐边检查哪根线需要缓冲"
+        "title": "从哪条边开始筛查？"
+      },
+      {
+        "id": "queue",
+        "start": 27.733333333333334,
+        "title": "把流程写成六行伪代码"
+      },
+      {
+        "id": "first",
+        "start": 55.733333333333334,
+        "title": "第一条边为何通过？"
       },
       {
         "id": "length",
-        "start": 18.033333333333335,
-        "title": "沿折线量长度"
+        "start": 77.06666666666668,
+        "title": "第二条边怎样量长？"
       },
       {
         "id": "rc",
-        "start": 33.03333333333333,
-        "title": "从长度算到转换时间"
-      },
-      {
-        "id": "compare",
-        "start": 50.86666666666666,
-        "title": "同一阈值检查三条边"
+        "start": 95.63333333333334,
+        "title": "线长如何变成转换时间？"
       },
       {
         "id": "site",
-        "start": 69.03333333333333,
-        "title": "把缓冲器放在线上"
+        "start": 124.43333333333334,
+        "title": "超限以后在哪里放候选？"
+      },
+      {
+        "id": "compare",
+        "start": 154.5,
+        "title": "同长度为何只有一条入选？"
+      },
+      {
+        "id": "terms",
+        "start": 182.33333333333334,
+        "title": "把线电容与接收负载的贡献分开"
+      },
+      {
+        "id": "lengths",
+        "start": 203.16666666666669,
+        "title": "把长度翻倍试试"
+      },
+      {
+        "id": "resistance",
+        "start": 234.20000000000002,
+        "title": "只改变单位电阻"
+      },
+      {
+        "id": "capacitance",
+        "start": 254.23333333333335,
+        "title": "只改变单位电容"
       },
       {
         "id": "boundary",
-        "start": 86.73333333333333,
-        "title": "移动阈值观察判定"
+        "start": 275.9666666666667,
+        "title": "移动阈值能省下多少候选？"
+      },
+      {
+        "id": "tolerance",
+        "start": 308.93333333333334,
+        "title": "显示相等时，程序比较什么？"
+      },
+      {
+        "id": "identity",
+        "start": 337.0333333333333,
+        "title": "同一位置的两条记录"
+      },
+      {
+        "id": "scale",
+        "start": 367.43333333333334,
+        "title": "十六条边究竟检查几次？"
+      },
+      {
+        "id": "zero",
+        "start": 398.2666666666667,
+        "title": "退化边界会触发插入吗？"
       },
       {
         "id": "branch",
-        "start": 105.26666666666667,
-        "title": "分支负载的反例"
+        "start": 418.6,
+        "title": "这次筛查能看到多远？"
       },
       {
         "id": "finish",
-        "start": 124.66666666666667,
-        "title": "一次扫描在哪里停止"
+        "start": 449.0666666666667,
+        "title": "用一个参数检验你的预测"
       }
     ],
     "scenes": [
       {
         "id": "scan",
         "start": 0,
-        "end": 18.033333333333335
+        "end": 27.733333333333334
+      },
+      {
+        "id": "queue",
+        "start": 27.733333333333334,
+        "end": 55.733333333333334
+      },
+      {
+        "id": "first",
+        "start": 55.733333333333334,
+        "end": 77.06666666666668
       },
       {
         "id": "length",
-        "start": 18.033333333333335,
-        "end": 33.03333333333333
+        "start": 77.06666666666668,
+        "end": 95.63333333333334
       },
       {
         "id": "rc",
-        "start": 33.03333333333333,
-        "end": 50.86666666666666
-      },
-      {
-        "id": "compare",
-        "start": 50.86666666666666,
-        "end": 69.03333333333333
+        "start": 95.63333333333334,
+        "end": 124.43333333333334
       },
       {
         "id": "site",
-        "start": 69.03333333333333,
-        "end": 86.73333333333333
+        "start": 124.43333333333334,
+        "end": 154.5
+      },
+      {
+        "id": "compare",
+        "start": 154.5,
+        "end": 182.33333333333334
+      },
+      {
+        "id": "terms",
+        "start": 182.33333333333334,
+        "end": 203.16666666666669
+      },
+      {
+        "id": "lengths",
+        "start": 203.16666666666669,
+        "end": 234.20000000000002
+      },
+      {
+        "id": "resistance",
+        "start": 234.20000000000002,
+        "end": 254.23333333333335
+      },
+      {
+        "id": "capacitance",
+        "start": 254.23333333333335,
+        "end": 275.9666666666667
       },
       {
         "id": "boundary",
-        "start": 86.73333333333333,
-        "end": 105.26666666666667
+        "start": 275.9666666666667,
+        "end": 308.93333333333334
+      },
+      {
+        "id": "tolerance",
+        "start": 308.93333333333334,
+        "end": 337.0333333333333
+      },
+      {
+        "id": "identity",
+        "start": 337.0333333333333,
+        "end": 367.43333333333334
+      },
+      {
+        "id": "scale",
+        "start": 367.43333333333334,
+        "end": 398.2666666666667
+      },
+      {
+        "id": "zero",
+        "start": 398.2666666666667,
+        "end": 418.6
       },
       {
         "id": "branch",
-        "start": 105.26666666666667,
-        "end": 124.66666666666667
+        "start": 418.6,
+        "end": 449.0666666666667
       },
       {
         "id": "finish",
-        "start": 124.66666666666667,
-        "end": 145.29999999999998
+        "start": 449.0666666666667,
+        "end": 472.5333333333334
       }
     ]
   },
@@ -112,84 +212,184 @@
       {
         "id": "scan",
         "start": 0,
-        "title": "Which wire needs a buffer?"
+        "title": "Which wire should we inspect first?"
+      },
+      {
+        "id": "queue",
+        "start": 27.733333333333334,
+        "title": "Turn the decision into six lines"
+      },
+      {
+        "id": "first",
+        "start": 55.733333333333334,
+        "title": "Why does the first edge pass?"
       },
       {
         "id": "length",
-        "start": 18.033333333333335,
-        "title": "Measure along the bend"
+        "start": 77.06666666666668,
+        "title": "Measure the second edge"
       },
       {
         "id": "rc",
-        "start": 33.03333333333333,
-        "title": "Turn length into transition time"
-      },
-      {
-        "id": "compare",
-        "start": 50.86666666666666,
-        "title": "Compare three edges with one limit"
+        "start": 95.63333333333334,
+        "title": "Build the transition estimate"
       },
       {
         "id": "site",
-        "start": 69.03333333333333,
-        "title": "Place the buffer on the wire"
+        "start": 124.43333333333334,
+        "title": "Locate the violating edge’s candidate"
+      },
+      {
+        "id": "compare",
+        "start": 154.5,
+        "title": "Why flag only one of two equal wires?"
+      },
+      {
+        "id": "terms",
+        "start": 182.33333333333334,
+        "title": "Separate wire and receiver contributions"
+      },
+      {
+        "id": "lengths",
+        "start": 203.16666666666669,
+        "title": "Double the wire length"
+      },
+      {
+        "id": "resistance",
+        "start": 234.20000000000002,
+        "title": "Vary resistance alone"
+      },
+      {
+        "id": "capacitance",
+        "start": 254.23333333333335,
+        "title": "Vary wire capacitance alone"
       },
       {
         "id": "boundary",
-        "start": 86.73333333333333,
-        "title": "Move the limit through a decision"
+        "start": 275.9666666666667,
+        "title": "How many candidates survive each limit?"
+      },
+      {
+        "id": "tolerance",
+        "start": 308.93333333333334,
+        "title": "What exactly does the program compare?"
+      },
+      {
+        "id": "identity",
+        "start": 337.0333333333333,
+        "title": "Two records at the same site"
+      },
+      {
+        "id": "scale",
+        "start": 367.43333333333334,
+        "title": "Count checks on sixteen edges"
+      },
+      {
+        "id": "zero",
+        "start": 398.2666666666667,
+        "title": "Can a degenerate edge trigger insertion?"
       },
       {
         "id": "branch",
-        "start": 105.26666666666667,
-        "title": "Test what the branch can see"
+        "start": 418.6,
+        "title": "How far can an edge see?"
       },
       {
         "id": "finish",
-        "start": 124.66666666666667,
-        "title": "Know when the scan stops"
+        "start": 449.0666666666667,
+        "title": "Test your prediction with one parameter"
       }
     ],
     "scenes": [
       {
         "id": "scan",
         "start": 0,
-        "end": 18.033333333333335
+        "end": 27.733333333333334
+      },
+      {
+        "id": "queue",
+        "start": 27.733333333333334,
+        "end": 55.733333333333334
+      },
+      {
+        "id": "first",
+        "start": 55.733333333333334,
+        "end": 77.06666666666668
       },
       {
         "id": "length",
-        "start": 18.033333333333335,
-        "end": 33.03333333333333
+        "start": 77.06666666666668,
+        "end": 95.63333333333334
       },
       {
         "id": "rc",
-        "start": 33.03333333333333,
-        "end": 50.86666666666666
-      },
-      {
-        "id": "compare",
-        "start": 50.86666666666666,
-        "end": 69.03333333333333
+        "start": 95.63333333333334,
+        "end": 124.43333333333334
       },
       {
         "id": "site",
-        "start": 69.03333333333333,
-        "end": 86.73333333333333
+        "start": 124.43333333333334,
+        "end": 154.5
+      },
+      {
+        "id": "compare",
+        "start": 154.5,
+        "end": 182.33333333333334
+      },
+      {
+        "id": "terms",
+        "start": 182.33333333333334,
+        "end": 203.16666666666669
+      },
+      {
+        "id": "lengths",
+        "start": 203.16666666666669,
+        "end": 234.20000000000002
+      },
+      {
+        "id": "resistance",
+        "start": 234.20000000000002,
+        "end": 254.23333333333335
+      },
+      {
+        "id": "capacitance",
+        "start": 254.23333333333335,
+        "end": 275.9666666666667
       },
       {
         "id": "boundary",
-        "start": 86.73333333333333,
-        "end": 105.26666666666667
+        "start": 275.9666666666667,
+        "end": 308.93333333333334
+      },
+      {
+        "id": "tolerance",
+        "start": 308.93333333333334,
+        "end": 337.0333333333333
+      },
+      {
+        "id": "identity",
+        "start": 337.0333333333333,
+        "end": 367.43333333333334
+      },
+      {
+        "id": "scale",
+        "start": 367.43333333333334,
+        "end": 398.2666666666667
+      },
+      {
+        "id": "zero",
+        "start": 398.2666666666667,
+        "end": 418.6
       },
       {
         "id": "branch",
-        "start": 105.26666666666667,
-        "end": 124.66666666666667
+        "start": 418.6,
+        "end": 449.0666666666667
       },
       {
         "id": "finish",
-        "start": 124.66666666666667,
-        "end": 145.29999999999998
+        "start": 449.0666666666667,
+        "end": 472.5333333333334
       }
     ]
   }

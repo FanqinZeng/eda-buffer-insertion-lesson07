@@ -1,0 +1,6 @@
+{
+  "digest": "d5d246c3f723fc067e61605d7eb74bb2a042f8c4ec9281523fe0ca984852f866",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "结束时计数器显示十六次检查，八条候选。节点已建索引时，每条原始边只检查一次，便于快速筛查。",
+  "semantic_id": "scale-2"
+}

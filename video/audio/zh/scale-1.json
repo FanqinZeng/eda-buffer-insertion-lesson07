@@ -1,0 +1,6 @@
+{
+  "digest": "abb42bd66cf124e4ea34600a3221613fa0f10a6d1179be9936903a9c701dda1c",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "第一组的后两条超限。随着游标移到下一组，已处理边不会重新进入扫描队列。",
+  "semantic_id": "scale-1"
+}

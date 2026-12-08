@@ -1,0 +1,6 @@
+{
+  "digest": "8a0494213cb7e10cfa7373770eb8b1a315f6a0a57218d94df82a10f7c5caf4f4",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "判定使用未舍入的估计值，与阈值加十的负九次方比较。等于右侧时通过。",
+  "semantic_id": "tolerance-0"
+}

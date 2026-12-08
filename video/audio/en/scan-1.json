@@ -1,6 +1,6 @@
 {
-  "digest": "581e535f37c135e15c4a975947c13feef45b38199209c41ed52f90ea4e431323",
+  "digest": "c32cb5d4eced96f2a91f9230c5fe147cc66c0a1344b896b4690373c9521b972a",
   "voice": "en-US-JennyNeural",
-  "text": "Follow the highlighted edge. Estimate its transition time before insertion, then decide whether to place one buffer.",
+  "text": "Follow the driver to the junction and its two receivers. Each original edge has an identity. The output records buffer candidates.",
   "semantic_id": "scan-1"
 }

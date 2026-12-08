@@ -1,6 +1,6 @@
 {
-  "digest": "acb27d44461559325baf3c4b94542e193e197add652f53cbb5483f84da627610",
+  "digest": "0faae90f65f41c6e15befd68cbfcbbe85b053536fa4b73791696a84ce06978bf",
   "voice": "en-US-JennyNeural",
-  "text": "The root edge still reads forty-four. This local model uses the immediate endpoint load and omits the combined downstream load.",
+  "text": "The root edge still reads forty-four because it only consults the load at S zero. This exposes downstream capacitance omitted by the local screen.",
   "semantic_id": "branch-1"
 }

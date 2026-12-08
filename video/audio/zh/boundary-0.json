@@ -1,6 +1,6 @@
 {
-  "digest": "419fb9fb08e26169de595a9bdc7bdf2c06fd4db9730154fccaea8682c57bc1d9",
+  "digest": "5321830476044157a8f3c845174247e013d54c15f37958949264afb64269fa5e",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "逐渐提高阈值，短边先通过，然后是负载较轻的长边。阈值到九十九时，插入数为零。",
+  "text": "回到原来的三条边，固定所有电气参数。阈值为八时有三个候选；提高到四十四后，短边通过，剩两个。",
   "semantic_id": "boundary-0"
 }

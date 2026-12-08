@@ -1,6 +1,6 @@
 {
-  "digest": "f552a77efddc28865308c2bbde05e8fa355e4413b57eb5d131fb7e12589e5389",
+  "digest": "c8c4eec60ff1698137caa093a05308aed71897f36f92a4996505312ff050db33",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "每次只看高亮的边。估计插入前的转换时间，再决定是否放一个缓冲器。",
+  "text": "从驱动端到分支点，再到两个接收端。输入保留每条原始边的身份，输出记录缓冲器候选。",
   "semantic_id": "scan-1"
 }

@@ -1,0 +1,6 @@
+{
+  "digest": "4bc969a217a4db612514adce0292eee57de7d719cb79fdd146b6955c502a89b7",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "算出转换时间后再比较。只有超限才添加记录，无论是否添加，都移到下一条原始边。",
+  "semantic_id": "queue-2"
+}

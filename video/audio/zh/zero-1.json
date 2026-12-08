@@ -1,0 +1,6 @@
+{
+  "digest": "39269df6c37296ded6d4151a488d4d82a84287c0d3d1b5e222702f8c870322dd",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "再保留长度四，只把单位电阻设为零。电容仍在，估计值仍为零。这揭示了模型对电阻的依赖。",
+  "semantic_id": "zero-1"
+}

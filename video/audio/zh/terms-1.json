@@ -1,0 +1,6 @@
+{
+  "digest": "e81c4ccde2bc1e4956240f54eba0e812f0119c3084815d147d6c38798b0a7424",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "金色部分来自接收端负载。负载固定时，这一部分只随长度线性增长。两段相加才是总估计。",
+  "semantic_id": "terms-1"
+}

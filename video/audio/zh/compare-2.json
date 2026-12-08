@@ -1,0 +1,6 @@
+{
+  "digest": "133e36ddeacc6275af8300fc6f75a9e3e3aecdfd3899978dcc7f86a377fa6a85",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "只看长度，两条边会得到同一判断。加入负载，就能在这个阈值下只挑出第二条边。",
+  "semantic_id": "compare-2"
+}

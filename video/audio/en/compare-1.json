@@ -1,6 +1,6 @@
 {
-  "digest": "02afde552591072c19d15a78ce20c873ab7d4cfd4cfc1a4b0b97c40f631e91c7",
+  "digest": "45c6e2daa3d4d675520339fba2e439a43def68a78aa69711118980c233451f10",
   "voice": "en-US-JennyNeural",
-  "text": "The final two wires have equal lengths. Their bars differ because their receivers have different loads.",
+  "text": "The third edge also has length six, but its load is only one point two. Its estimate is about ninety-five point zero four.",
   "semantic_id": "compare-1"
 }
